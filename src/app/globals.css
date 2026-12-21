@@ -6,6 +6,19 @@
   --font-text: var(--font-golos), var(--font-rubik), system-ui, sans-serif;
   --font-label: var(--font-mono), var(--font-rubik), monospace;
   --font-cards: var(--font-onest), var(--font-rubik), system-ui, sans-serif;
+
+  /* Night, the dark theme. Lime is kept for what can be pressed. */
+  --color-night: #0d0e10;
+  --color-night-card: #15171b;
+  --color-night-slot: #1e2127;
+  --color-night-shot: #2a2e35;
+  --color-night-line: #262a31;
+  --color-night-edge: #3a3e46;
+  --color-night-ink: #e8e8e6;
+  --color-night-soft: #b7bac0;
+  --color-night-muted: #9a9da3;
+  --color-lime: #c8f169;
+  --color-lime-hi: #e2fba8;
 }
 
 html {

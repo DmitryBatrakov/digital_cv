@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { asLocale, directionOf, LOCALES } from "@/i18n/config";
 import { FONT_VARIABLES } from "@/lib/fonts";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "../globals.css";
 
 // The root of every page: the language comes from the address, and with it the direction of the text.
@@ -26,7 +27,11 @@ export default async function RootLayout({ children, params }: Props) {
   if (!locale) notFound();
   setRequestLocale(locale);
   return (
-    <html lang={locale} dir={directionOf(locale)} className={FONT_VARIABLES}>
+    // The theme is set on <html> by THEME_SCRIPT before the first paint, so React finds an attribute it did not render.
+    <html lang={locale} dir={directionOf(locale)} className={FONT_VARIABLES} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
