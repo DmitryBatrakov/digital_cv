@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
+import { ResumeButton } from "@/components/ResumeButton";
 import { ArrowDown } from "@/components/icons";
-import { CONTACTS } from "@/lib/contacts";
+import { resumeAvailable } from "@/lib/resume";
 
 // The first screen: a white panel that fills the window, with the same gap below it as at its sides. The name sits low on a phone and in the middle on a desktop;
 // "View projects" waits at the bottom.
@@ -20,9 +21,9 @@ export function CardsHero() {
           >
             {t("contact")}
           </a>
-          <a href={CONTACTS.resume} className="hidden min-h-[52px] items-center rounded-full bg-cards px-7 text-base font-medium transition-colors hover:bg-cards/70 md:inline-flex">
+          <ResumeButton available={resumeAvailable()} className="hidden min-h-[52px] items-center rounded-full bg-cards px-7 text-base font-medium transition-colors hover:bg-cards/70 md:inline-flex">
             {t("resume")}
-          </a>
+          </ResumeButton>
         </div>
       </div>
       <a href="#cards-projects" className="inline-flex min-h-12 items-center gap-2.5 self-center rounded-full px-5 text-base font-medium">

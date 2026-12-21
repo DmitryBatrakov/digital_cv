@@ -30,7 +30,18 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The resume opens inside a window of the site itself (src/components/ResumeButton.tsx): only this site may frame
+      // it. Later rules win for the same header.
+      {
+        source: "/resume.pdf",
+        headers: [
+          { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'self'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ];
   },
   turbopack: {
     rules: {

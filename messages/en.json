@@ -57,6 +57,12 @@
     "title": "Get in touch",
     "resume": "Resume (PDF)"
   },
+  "resume": {
+    "title": "Resume",
+    "download": "Download PDF",
+    "close": "Close",
+    "soon": "The resume will be here soon."
+  },
   "footer": {
     "copyright": "© {year} Dmitry Batrakov"
   },

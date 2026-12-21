@@ -3,6 +3,6 @@ export const CONTACTS = {
   email: "dmitrybatrakov24@outlook.com",
   github: "https://github.com/DmitryBatrakov",
   linkedin: "https://www.linkedin.com/in/dmitry-batrakov",
-  // The resume file is not on the site yet: public/resume.pdf goes here once Dima picks the version to publish.
+  // The resume: public/resume.pdf, the version Dima publishes (without the phone). Shown in a window over the site.
   resume: "/resume.pdf",
 } as const;

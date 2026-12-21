@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowBack, ArrowForward } from "@/components/icons";
+import { SHEET_CONTROL, SHEET_DIALOG, useSheet } from "@/components/useSheet";
 import { ScreenSlot } from "./ScreenSlot";
 
 export type Shot = { kind: "phone" | "desktop"; label: string };
@@ -173,41 +174,20 @@ type LightboxProps = {
   onClose: () => void;
 };
 
-// The view's motion, played from script (Web Animations) so it is the same in every browser: it slides up from the
-// bottom over a dark ground that fades in, and back down — quicker — when closed. Values follow the motion tokens in
-// globals.css. With reduced motion the view fades instead of sliding.
-const SHEET_ENTER = 420;
-const SHEET_EXIT = 280;
-const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
-const GROUND = ["rgb(11 12 14 / 0)", "rgb(11 12 14 / 0.94)"];
-
-function sheetFrames(entering: boolean): Keyframe[] {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const away = reduced ? { opacity: 0 } : { transform: "translateY(100%)" };
-  const shown = reduced ? { opacity: 1 } : { transform: "none" };
-  return entering ? [away, shown] : [shown, away];
-}
-
 // The full-screen view: the screens stand in a row and the row slides to the one shown, paged with the arrows (on
 // screen and on the keyboard) or a swipe; closed with the cross, Escape or a tap beside the picture. A native
 // <dialog>, so focus stays inside while it is open and comes back to the picture it was opened from.
 function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps) {
   const t = useTranslations("gallery");
-  const dialog = useRef<HTMLDialogElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const start = useRef<number | null>(null);
-  const closing = useRef(false);
   // The row slides only once it is paged: the view opens straight on the tapped screen.
   const [paging, setPaging] = useState(false);
-
-  useEffect(() => {
-    const element = dialog.current;
-    if (!open || !element || element.open) return;
-    element.showModal();
-    const timing = { duration: SHEET_ENTER, easing: EASE_OUT };
-    element.animate({ backgroundColor: GROUND }, timing);
-    stage.current?.animate(sheetFrames(true), timing);
-  }, [open]);
+  // The card learns at once that the view is closed — and again from the dialog's own close event; twice is harmless.
+  const finish = () => {
+    setPaging(false);
+    onClose();
+  };
+  const { dialog, stage, close } = useSheet(open, finish);
 
   if (shots.length === 0) return null;
   const step = (by: number) => {
@@ -216,29 +196,7 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
   };
   // "Forward" is to the left in a right-to-left page, for the arrow keys and the swipe alike.
   const forward = (towardsRight: boolean) => (towardsRight !== isRtl() ? 1 : -1);
-  // The card learns at once that the view is closed — and again from the dialog's own close event; twice is harmless.
-  const finish = () => {
-    setPaging(false);
-    onClose();
-  };
-  const close = () => {
-    const element = dialog.current;
-    if (!element?.open || closing.current) return;
-    closing.current = true;
-    const timing = { duration: SHEET_EXIT, easing: EASE_OUT, fill: "forwards" as const };
-    const ground = element.animate({ backgroundColor: [...GROUND].reverse() }, timing);
-    const sheet = stage.current?.animate(sheetFrames(false), timing);
-    // Closed when the slide ends, or after its time in a tab that does not draw (a background tab).
-    const done = Promise.race([ground.finished, new Promise((resolve) => setTimeout(resolve, SHEET_EXIT + 80))]);
-    done.finally(() => {
-      element.close();
-      ground.cancel();
-      sheet?.cancel();
-      closing.current = false;
-      finish();
-    });
-  };
-  const control = "size-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,scale] duration-(--motion-press) ease-out hover:bg-white/20 active:scale-[0.94]";
+  const control = SHEET_CONTROL;
 
   return (
     <dialog
@@ -265,7 +223,7 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
         start.current = null;
         if (Math.abs(moved) > SWIPE) step(forward(moved < 0));
       }}
-      className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden overscroll-contain bg-[rgb(11_12_14/0.94)] p-0 text-white backdrop:bg-transparent"
+      className={SHEET_DIALOG}
     >
       <div ref={stage} className="flex h-full flex-col gap-4 p-4 md:p-8">
         <div className="flex w-full items-center justify-between">

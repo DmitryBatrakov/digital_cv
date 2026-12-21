@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
+import { ResumeButton } from "@/components/ResumeButton";
 import { ArrowDown } from "@/components/icons";
-import { CONTACTS } from "@/lib/contacts";
+import { resumeAvailable } from "@/lib/resume";
 
 // The first screen fills the window. On a phone the name sits low, over a full-width "Contact me"; on a desktop it is
 // centred with the resume beside the button. "View projects" waits at the bottom.
@@ -25,9 +26,9 @@ export function NightHero() {
           >
             {t("contact")}
           </a>
-          <a href={CONTACTS.resume} className="hidden min-h-[52px] items-center px-5 text-base text-night-ink underline-offset-4 hover:underline md:inline-flex">
+          <ResumeButton available={resumeAvailable()} className="hidden min-h-[52px] items-center px-5 text-base text-night-ink underline-offset-4 hover:underline md:inline-flex">
             {t("resume")}
-          </a>
+          </ResumeButton>
         </div>
       </div>
       <a href="#night-projects" className="inline-flex min-h-12 items-center gap-2.5 self-center rounded-full px-5 text-base font-medium text-night-ink">
