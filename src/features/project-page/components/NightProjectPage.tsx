@@ -127,7 +127,7 @@ export function NightProjectPage({ project }: { project: Project }) {
           <section id="night-next" className="scroll-mt-4 pb-12 md:border-t md:border-night-line md:pb-24 md:pt-10">
             <Link
               href={`/projects/${next.id}`}
-              className="group flex flex-col gap-2 rounded-3xl border border-night-line bg-night-card p-[22px] text-night-ink transition-colors hover:border-night-edge md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-6 md:rounded-[28px] md:p-10"
+              className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-night-line bg-night-card p-[22px] text-night-ink transition-colors hover:border-night-edge md:gap-6 md:rounded-[28px] md:p-10"
             >
               <span className="flex min-w-0 flex-col gap-2 md:gap-3">
                 <span className={rowLabel}>{t("next")}</span>
@@ -139,7 +139,7 @@ export function NightProjectPage({ project }: { project: Project }) {
               </span>
               <span
                 aria-hidden="true"
-                className="hidden size-16 items-center justify-center rounded-full bg-lime text-night transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-1 md:inline-flex rtl:group-hover:-translate-x-1"
+                className="inline-flex size-12 items-center justify-center rounded-full bg-lime text-night transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-1 md:size-16 rtl:group-hover:-translate-x-1"
               >
                 <ArrowForward size={22} />
               </span>
