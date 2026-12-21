@@ -25,7 +25,7 @@ export function CardsProjects() {
             <CardsStatus project={item} />
             <Link
               href={`/projects/${item.id}`}
-              className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start rounded-full bg-cards-ink px-4 text-sm font-medium text-white transition-opacity hover:opacity-85"
+              className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-end rounded-full bg-cards-ink px-4 text-sm font-medium text-white transition-opacity hover:opacity-85"
             >
               {t("more")}
               <ArrowForward size={15} />
