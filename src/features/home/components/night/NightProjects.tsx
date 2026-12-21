@@ -19,7 +19,7 @@ export function NightProjects() {
       </div>
       <p className="mt-2.5 text-[15px] leading-normal text-night-muted md:text-base">{t("note")}</p>
 
-      <div className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 items-stretch gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:hidden">
+      <div data-reveal="up" className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 items-stretch gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:hidden">
         {PROJECTS.map((item) => (
           <article key={item.id} className="flex w-[300px] shrink-0 snap-start flex-col gap-3 rounded-3xl border border-night-line bg-night-card p-3.5 pb-[18px]">
             <div className="flex aspect-[4/3] items-center justify-center rounded-2xl" style={{ background: nightFrameOf(item) }}>

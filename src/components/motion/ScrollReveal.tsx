@@ -4,10 +4,10 @@ import { useEffect } from "react";
 import { THEME_CHANGE } from "@/lib/theme";
 
 // Blocks marked data-reveal appear once as they come into view (decided by Dima on 22.12.2026): "up" rises and fades
-// in, "type" prints like a terminal line (the dark theme's mono labels). Only what starts below the window waits:
-// anything already on screen, or in the hidden layout, stays as it is, so nothing flashes. Blocks arriving together
-// follow each other by 60 ms, three at most. A theme switch arms the layout coming in again. Motion and its reduced
-// variant: globals.css, [data-reveal].
+// in, "type" prints like a terminal line (the dark theme's mono labels). Only what starts below the window, or in its
+// bottom tenth, waits: anything clearly on screen, or in the hidden layout, stays as it is, so nothing flashes.
+// Blocks arriving together follow each other by 60 ms, three at most. A theme switch arms the layout coming in again.
+// Motion and its reduced variant: globals.css, [data-reveal].
 export function ScrollReveal() {
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -30,7 +30,8 @@ export function ScrollReveal() {
         const rect = element.getBoundingClientRect();
         if (rect.height === 0) continue;
         element.classList.remove("reveal-in");
-        if (rect.top > window.innerHeight) {
+        // Below the window, or just peeking in at its bottom edge (where the reveal itself starts, see rootMargin).
+        if (rect.top > window.innerHeight * 0.9) {
           element.classList.add("reveal-wait");
           observer.observe(element);
         } else {
