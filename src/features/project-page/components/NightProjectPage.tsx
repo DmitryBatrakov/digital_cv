@@ -130,7 +130,7 @@ export function NightProjectPage({ project }: { project: Project }) {
               className="group flex flex-col gap-2 rounded-3xl border border-night-line bg-night-card p-[22px] text-night-ink transition-colors hover:border-night-edge md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-6 md:rounded-[28px] md:p-10"
             >
               <span className="flex min-w-0 flex-col gap-2 md:gap-3">
-                <span className="font-label text-xs lowercase text-lime md:text-[13px]">{t("next")}</span>
+                <span className={rowLabel}>{t("next")}</span>
                 <span className="flex items-center gap-3 font-display text-[26px] font-semibold md:gap-3.5 md:text-[44px]">
                   <span aria-hidden="true" className="size-2.5 rounded-full md:size-3" style={{ background: next.accent }} />
                   {next.name}
