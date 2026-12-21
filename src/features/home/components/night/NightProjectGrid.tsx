@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Chevron } from "@/components/icons";
+import { Collapse } from "@/components/Collapse";
 import { SwapLabel } from "@/components/SwapLabel";
 import { asGroups } from "@/features/projects/lib/groups";
 import { PROJECTS, type Project, type ProjectId } from "@/features/projects/lib/projects";
@@ -61,16 +62,16 @@ function NightProjectCard({ project, wide, open, onToggle }: CardProps) {
         aria-expanded={open}
         aria-controls={detailsId}
         onClick={onToggle}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-night-edge px-[18px] text-[15px] font-medium text-night-ink transition-colors hover:border-lime"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-night-edge px-[18px] text-[15px] font-medium text-night-ink transition-[border-color,scale] duration-(--motion-press) ease-out hover:border-lime active:scale-[0.97]"
       >
         <SwapLabel first={t("more")} second={t("less")} showSecond={open} />
-        <Chevron size={16} className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+        <Chevron size={16} className={`ease-out motion-safe:transition-transform motion-safe:duration-(--motion-enter) ${open ? "rotate-180" : ""}`} />
       </button>
       <NightStatus project={project} />
     </div>
   );
-  const details = open && (
-    <div id={detailsId} className="flex min-w-0 flex-col gap-3.5 border-t border-night-line pt-4">
+  const details = (
+    <div className="mt-4 flex min-w-0 flex-col gap-3.5 border-t border-night-line pt-4">
       {asGroups(text.raw("groups")).map((group, index) => (
         <div key={index} className="flex flex-col gap-2">
           {group.title && <span className="font-label text-xs lowercase text-lime">{group.title}</span>}
@@ -89,11 +90,11 @@ function NightProjectCard({ project, wide, open, onToggle }: CardProps) {
     </div>
   );
 
-  // The wide card: text beside the screens, the button held at the bottom of that first row; what opens goes into a
+  // The wide card: text beside the screens, the button held at the bottom of that first row; what opens grows in a
   // row of its own below, so the button stays where it was.
   if (wide) {
     return (
-      <article className="col-span-2 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-10 gap-y-4 rounded-3xl border border-night-line bg-night-card p-8">
+      <article className="col-span-2 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-10 rounded-3xl border border-night-line bg-night-card p-8">
         <div className="flex min-w-0 flex-col gap-4">
           {title}
           {tagline}
@@ -101,20 +102,26 @@ function NightProjectCard({ project, wide, open, onToggle }: CardProps) {
           <div className="mt-auto">{foot}</div>
         </div>
         <div className="min-w-0">{screens}</div>
-        {details}
+        <Collapse id={detailsId} open={open}>
+          {details}
+        </Collapse>
       </article>
     );
   }
   // A card of a row of two shares its rows with its neighbour (subgrid): titles, texts and buttons line up across the
-  // row, and opening one card only adds to the last row, without moving its button.
+  // row, and what opens grows under the button in the last row, without moving it.
   return (
-    <article className="row-span-6 grid grid-rows-subgrid gap-y-4 rounded-3xl border border-night-line bg-night-card p-8">
+    <article className="row-span-5 grid grid-rows-subgrid gap-y-4 rounded-3xl border border-night-line bg-night-card p-8">
       {screens}
       {title}
       {tagline}
       {about}
-      {foot}
-      {details}
+      <div className="flex min-w-0 flex-col">
+        {foot}
+        <Collapse id={detailsId} open={open}>
+          {details}
+        </Collapse>
+      </div>
     </article>
   );
 }

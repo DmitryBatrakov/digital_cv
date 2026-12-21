@@ -26,6 +26,17 @@
   --color-cards-text: #3d4250;
   --color-cards-muted: #555b66;
   --color-cards-edge: #4a4f5a;
+
+  /* Motion (skill motion): a strong ease-out for things that appear or move into place. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* How long things move: a press answers at once, what opens takes longer than what closes. */
+:root {
+  --motion-press: 120ms;
+  --motion-enter: 320ms;
+  --motion-exit: 200ms;
+  --motion-slide: 300ms;
 }
 
 /* A theme is a whole layout (src/lib/theme.ts): the page holds both and shows the one of the theme on <html>.
@@ -52,3 +63,85 @@ html {
 /* The screenshot carousel slides the other way in a right-to-left page. */
 :root { --slide-dir: -1; }
 [dir="rtl"] { --slide-dir: 1; }
+
+/* The full-screen screenshot view (ShotGallery). The dark ground fades in while the view grows out of the picture
+   that was tapped (--from-x, --from-y) and goes back into it, quicker on the way out. @starting-style gives the
+   opening its first frame; display and overlay are kept through the closing so it can play. */
+.lightbox {
+  opacity: 0;
+  transition:
+    opacity var(--motion-exit) var(--ease-out),
+    display var(--motion-exit) allow-discrete,
+    overlay var(--motion-exit) allow-discrete;
+}
+.lightbox[open] {
+  opacity: 1;
+  transition-duration: var(--motion-enter);
+}
+.lightbox::backdrop {
+  background: rgb(11 12 14 / 0);
+  transition:
+    background-color var(--motion-exit) var(--ease-out),
+    display var(--motion-exit) allow-discrete,
+    overlay var(--motion-exit) allow-discrete;
+}
+.lightbox[open]::backdrop {
+  background: rgb(11 12 14 / 0.94);
+  transition-duration: var(--motion-enter);
+}
+.lightbox-stage {
+  transform-origin: var(--from-x, 50%) var(--from-y, 50%);
+  transform: scale(0.6);
+  transition: transform var(--motion-exit) var(--ease-out);
+}
+.lightbox[open] .lightbox-stage {
+  transform: none;
+  transition-duration: var(--motion-enter);
+}
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+  }
+  .lightbox[open]::backdrop {
+    background: rgb(11 12 14 / 0);
+  }
+  .lightbox[open] .lightbox-stage {
+    transform: scale(0.6);
+  }
+}
+
+/* Paging in the full-screen view: the new screen comes in from the side it is paged from — from the end of the line
+   going forward, from its start going back (mirrored in Hebrew by --slide-dir). */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--shot-from) * var(--slide-dir) * -1));
+  }
+}
+.lightbox-next,
+.lightbox-prev {
+  animation: lightbox-in var(--motion-slide) var(--ease-out);
+}
+.lightbox-next {
+  --shot-from: 56px;
+}
+.lightbox-prev {
+  --shot-from: -56px;
+}
+
+/* Less motion: the view and the screens only fade, nothing grows or slides. */
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-stage,
+  .lightbox[open] .lightbox-stage {
+    transform: none;
+  }
+  @starting-style {
+    .lightbox[open] .lightbox-stage {
+      transform: none;
+    }
+  }
+  .lightbox-next,
+  .lightbox-prev {
+    --shot-from: 0px;
+  }
+}

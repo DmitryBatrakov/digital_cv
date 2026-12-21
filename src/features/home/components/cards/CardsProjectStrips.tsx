@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Chevron } from "@/components/icons";
+import { Collapse } from "@/components/Collapse";
 import { SwapLabel } from "@/components/SwapLabel";
 import { ShotGallery } from "@/features/projects/components/ShotGallery";
 import { cardShotKind, shotNumbers } from "@/features/projects/lib/shots";
@@ -38,10 +39,10 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
   const detailsId = `cards-details-${project.id}`;
   const kind = cardShotKind(project);
 
-  // Two rows: the text with the button held at its bottom beside the picture, and below it what "Learn more" opens —
-  // so opening a strip never moves its button.
+  // Two rows: the text with the button held at its bottom beside the picture, and below it what "Learn more" opens,
+  // growing in place — so opening a strip never moves its button.
   return (
-    <article className={`grid gap-x-12 ${flipped ? "grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"} gap-y-[18px] rounded-[32px] p-[clamp(28px,4vw,56px)]`} style={{ background: tint }}>
+    <article className={`grid gap-x-12 ${flipped ? "grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"} rounded-[32px] p-[clamp(28px,4vw,56px)]`} style={{ background: tint }}>
       <div className={`row-start-1 flex min-w-0 flex-col gap-[18px] ${flipped ? "col-start-2" : "col-start-1"}`}>
         <h3 className="text-5xl font-bold leading-none tracking-[-0.03em]">{project.name}</h3>
         <p className="text-[21px] font-medium leading-[1.4]">{text("tagline")}</p>
@@ -52,10 +53,10 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
             aria-expanded={open}
             aria-controls={detailsId}
             onClick={onToggle}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cards-ink px-[22px] text-[15px] font-medium text-white transition-opacity hover:opacity-85"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cards-ink px-[22px] text-[15px] font-medium text-white transition-[opacity,scale] duration-(--motion-press) ease-out hover:opacity-85 active:scale-[0.97]"
           >
             <SwapLabel first={t("more")} second={t("less")} showSecond={open} />
-            <Chevron size={16} className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+            <Chevron size={16} className={`ease-out motion-safe:transition-transform motion-safe:duration-(--motion-enter) ${open ? "rotate-180" : ""}`} />
           </button>
           <CardsStatus project={project} className="min-h-12 self-center" />
         </div>
@@ -72,8 +73,8 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
           }
         />
       </div>
-      {open && (
-        <div id={detailsId} className={`row-start-2 flex min-w-0 flex-col gap-3.5 border-t border-cards-ink/10 pt-[18px] ${flipped ? "col-start-2" : "col-start-1"}`}>
+      <Collapse id={detailsId} open={open} className={`row-start-2 ${flipped ? "col-start-2" : "col-start-1"}`}>
+        <div className="mt-[18px] flex min-w-0 flex-col gap-3.5 border-t border-cards-ink/10 pt-[18px]">
           {asGroups(text.raw("groups")).map((group, index) => (
             <div key={index} className="flex flex-col gap-2">
               {group.title && <span className="text-sm font-semibold" style={{ color: ink }}>{group.title}</span>}
@@ -90,7 +91,7 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
           <p className="text-[13px] leading-[1.6]" style={{ color: ink }}>{project.stack.join(", ")}</p>
           <p className="text-[13px]" style={{ color: ink }}>{t("personal")}</p>
         </div>
-      )}
+      </Collapse>
     </article>
   );
 }
