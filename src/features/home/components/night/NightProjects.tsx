@@ -37,7 +37,7 @@ export function NightProjects() {
                 <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: item.accent }} />
                 <h3 className="font-display text-2xl font-semibold">{item.name}</h3>
               </span>
-              <NightStatus project={item} small />
+              <NightStatus project={item} size="small" />
             </div>
             <p className="min-h-[67px] text-base leading-[1.4] text-night-soft">{project(`${item.id}.tagline`)}</p>
             <Link

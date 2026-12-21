@@ -22,7 +22,7 @@ export function NightProjectPage({ project }: { project: Project }) {
   const desktopKind = cardShotKind(project);
   const phoneKind = pageShotKind(project);
   const row = "flex flex-col gap-3.5 md:grid md:grid-cols-[240px_minmax(0,1fr)] md:gap-10 md:border-t md:border-night-line md:py-10";
-  const rowLabel = "font-label text-xs lowercase text-lime md:text-[13px]";
+  const rowLabel = "font-label text-[13px] lowercase text-lime md:text-base";
 
   return (
     <div className="min-h-dvh bg-night font-text text-night-ink">
@@ -51,7 +51,7 @@ export function NightProjectPage({ project }: { project: Project }) {
               <p className="max-w-[720px] text-xl leading-[1.4] md:text-2xl">{text("tagline")}</p>
             </div>
             <div className="self-start md:self-end md:pb-1.5">
-              <NightStatus project={project} />
+              <NightStatus project={project} size="large" />
             </div>
           </section>
 
