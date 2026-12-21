@@ -106,7 +106,7 @@ html {
 }
 
 /* First screen: the name appears letter by letter (src/components/motion/Letters.tsx), the dark theme's role line is
-   printed. Only on the first look: not again after a theme switch. */
+   printed. A theme switch shows the other layout anew, so it plays there again. */
 .intro-letter {
   display: inline-block;
   animation: letter-in 480ms var(--ease-out) both;
@@ -120,10 +120,6 @@ html {
 }
 .intro-type {
   animation: type-in calc(var(--chars) * var(--type-step, 28ms)) steps(var(--chars), end) var(--type-delay, 0ms) both;
-}
-html[data-intro-done] .intro-letter,
-html[data-intro-done] .intro-type {
-  animation: none;
 }
 
 /* Scroll reveal (src/components/motion/ScrollReveal.tsx). "up" rises with `translate`, so a card's lean

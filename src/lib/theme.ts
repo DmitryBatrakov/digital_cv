@@ -69,18 +69,19 @@ function applyTheme(theme: Theme): void {
   const root = document.documentElement;
 
   root.dataset.theme = theme;
-  // The first screen's entrance (letters, the printed role) belongs to the first look at the page, not to each switch.
-  root.dataset.introDone = "";
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
     // Private mode without storage: the theme holds until the page is left.
   }
-  // Blocks of the layout coming in that were waiting to appear on scroll are simply there.
-  for (const element of document.querySelectorAll(`.theme-${theme} .reveal-wait`)) element.classList.remove("reveal-wait");
-
   const stretches = stretchesOf(LAYOUT[theme]);
   const index = Math.min(place.index, stretches.length - 2);
   const top = stretches[index] + place.progress * (stretches[index + 1] - stretches[index]);
   window.scrollTo({ top: Math.round(top), behavior: "instant" });
+  // The layout coming in plays its motion as on a first look (decided by Dima on 22.12.2026): the first screen's
+  // entrance restarts by itself (CSS animations start when an element is shown again); the scroll reveal and the
+  // count-up listen for this.
+  window.dispatchEvent(new Event(THEME_CHANGE));
 }
+
+export const THEME_CHANGE = "themechange";
