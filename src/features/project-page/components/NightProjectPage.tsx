@@ -23,6 +23,7 @@ export function NightProjectPage({ project }: { project: Project }) {
   const phoneKind = pageShotKind(project);
   const row = "flex flex-col gap-3.5 md:grid md:grid-cols-[240px_minmax(0,1fr)] md:gap-10 md:border-t md:border-night-line md:py-10";
   const rowLabel = "font-label text-[13px] lowercase text-lime md:text-base";
+  const nextArrow = "shrink-0 items-center justify-center rounded-full bg-lime text-night transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-1 rtl:group-hover:-translate-x-1";
 
   return (
     <div className="min-h-dvh bg-night font-text text-night-ink">
@@ -127,20 +128,23 @@ export function NightProjectPage({ project }: { project: Project }) {
           <section id="night-next" className="scroll-mt-4 pb-12 md:border-t md:border-night-line md:pb-24 md:pt-10">
             <Link
               href={`/projects/${next.id}`}
-              className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-night-line bg-night-card p-[22px] text-night-ink transition-colors hover:border-night-edge md:gap-6 md:rounded-[28px] md:p-10"
+              className="group flex flex-col gap-2 rounded-3xl border border-night-line bg-night-card p-[22px] text-night-ink transition-colors hover:border-night-edge md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-6 md:rounded-[28px] md:p-10"
             >
               <span className="flex min-w-0 flex-col gap-2 md:gap-3">
                 <span className={rowLabel}>{t("next")}</span>
-                <span className="flex items-center gap-3 font-display text-[26px] font-semibold md:gap-3.5 md:text-[44px]">
-                  <span aria-hidden="true" className="size-2.5 rounded-full md:size-3" style={{ background: next.accent }} />
-                  {next.name}
+                <span className="flex items-center justify-between gap-4">
+                  <span className="flex items-center gap-3 font-display text-[26px] font-semibold md:gap-3.5 md:text-[44px]">
+                    <span aria-hidden="true" className="size-2.5 rounded-full md:size-3" style={{ background: next.accent }} />
+                    {next.name}
+                  </span>
+                  {/* On a phone the arrow stands on the name's line; on a desktop it is the round button at the side. */}
+                  <span aria-hidden="true" className={`${nextArrow} inline-flex size-10 md:hidden`}>
+                    <ArrowForward size={18} />
+                  </span>
                 </span>
                 <span className="text-[15px] leading-[1.4] text-night-soft md:text-lg">{nextText(`${next.id}.tagline`)}</span>
               </span>
-              <span
-                aria-hidden="true"
-                className="inline-flex size-12 items-center justify-center rounded-full bg-lime text-night transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-1 md:size-16 rtl:group-hover:-translate-x-1"
-              >
+              <span aria-hidden="true" className={`${nextArrow} hidden size-16 md:inline-flex`}>
                 <ArrowForward size={22} />
               </span>
             </Link>
