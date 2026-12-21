@@ -40,16 +40,44 @@ function placeIn(stretches: number[]): Place {
 
 // Swaps the theme and keeps the visitor where they were (decided by Dima on 21.12.2026): the same stretch of the page,
 // as far through it, in the other layout — the first screen stays the first screen, a section stays that section.
-export function setTheme(theme: Theme): void {
+// The new layout opens as a circle growing from the theme button (`from`, decided by Dima on 22.12.2026), where the
+// browser can (View Transitions) and motion is welcome; otherwise it swaps at once.
+export function setTheme(theme: Theme, from?: { x: number; y: number }): void {
+  const swap = () => applyTheme(theme);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!from || reduced || typeof document.startViewTransition !== "function") {
+    swap();
+    return;
+  }
+  const transition = document.startViewTransition(swap);
+  const radius = Math.hypot(Math.max(from.x, window.innerWidth - from.x), Math.max(from.y, window.innerHeight - from.y));
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${radius}px at ${from.x}px ${from.y}px)`] },
+        { duration: 500, easing: "cubic-bezier(0.77, 0, 0.175, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    })
+    .catch(() => {
+      // Skipped transition (another one started): the theme is already swapped.
+    });
+}
+
+function applyTheme(theme: Theme): void {
   const from = LAYOUT[theme === "dark" ? "light" : "dark"];
   const place = placeIn(stretchesOf(from));
+  const root = document.documentElement;
 
-  document.documentElement.dataset.theme = theme;
+  root.dataset.theme = theme;
+  // The first screen's entrance (letters, the printed role) belongs to the first look at the page, not to each switch.
+  root.dataset.introDone = "";
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
     // Private mode without storage: the theme holds until the page is left.
   }
+  // Blocks of the layout coming in that were waiting to appear on scroll are simply there.
+  for (const element of document.querySelectorAll(`.theme-${theme} .reveal-wait`)) element.classList.remove("reveal-wait");
 
   const stretches = stretchesOf(LAYOUT[theme]);
   const index = Math.min(place.index, stretches.length - 2);

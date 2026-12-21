@@ -14,6 +14,11 @@ import { Link } from "@/i18n/navigation";
 // dot, the screens, then "about", "features" and "stack" — on a desktop as rows with the label beside the text — and
 // the next project. A desktop shows the screens of the desktop card (phones only for a mobile-only product); a phone
 // shows phone screens when the product has them, in a row to swipe through.
+// The number of letters of a label printed on scroll (data-reveal="type").
+function chars(text: string): React.CSSProperties {
+  return { "--chars": text.length } as React.CSSProperties;
+}
+
 export function NightProjectPage({ project }: { project: Project }) {
   const t = useTranslations("projects");
   const text = useTranslations(`project.${project.id}`);
@@ -81,15 +86,15 @@ export function NightProjectPage({ project }: { project: Project }) {
           </section>
 
           <div className="flex flex-col gap-9 pb-12 md:gap-0 md:pb-0">
-            <section id="night-story" className={`scroll-mt-4 ${row}`}>
-              <h2 className={rowLabel}>{t("about")}</h2>
+            <section id="night-story" data-reveal="up" className={`scroll-mt-4 ${row}`}>
+              <h2 data-reveal="type" className={`${rowLabel} self-start`} style={chars(t("about"))}>{t("about")}</h2>
               <p className="max-w-[760px] text-[17px] leading-[1.55] text-night-soft md:text-[21px]">{text("about")}</p>
             </section>
 
             <div aria-hidden="true" className="h-px w-4/5 self-center bg-night-line md:hidden" />
 
-            <section id="night-features" className={`scroll-mt-4 ${row}`}>
-              <h2 className={rowLabel}>{t("features")}</h2>
+            <section id="night-features" data-reveal="up" className={`scroll-mt-4 ${row}`}>
+              <h2 data-reveal="type" className={`${rowLabel} self-start`} style={chars(t("features"))}>{t("features")}</h2>
               <div className="flex flex-col gap-7">
                 {asGroups(text.raw("groups")).map((group, index) => (
                   <div key={index} className="flex flex-col gap-3">
@@ -107,8 +112,8 @@ export function NightProjectPage({ project }: { project: Project }) {
               </div>
             </section>
 
-            <section id="night-stack" className={`scroll-mt-4 ${row}`}>
-              <h2 className={rowLabel}>{t("stack")}</h2>
+            <section id="night-stack" data-reveal="up" className={`scroll-mt-4 ${row}`}>
+              <h2 data-reveal="type" className={`${rowLabel} self-start`} style={chars(t("stack"))}>{t("stack")}</h2>
               <div className="flex flex-col gap-4">
                 <ul className="flex flex-wrap gap-2">
                   {project.stack.map((item) => (
@@ -126,13 +131,13 @@ export function NightProjectPage({ project }: { project: Project }) {
             </section>
           </div>
 
-          <section id="night-next" className="scroll-mt-4 pb-12 md:border-t md:border-night-line md:pb-24 md:pt-10">
+          <section id="night-next" data-reveal="up" className="scroll-mt-4 pb-12 md:border-t md:border-night-line md:pb-24 md:pt-10">
             <Link
               href={`/projects/${next.id}`}
               className="group flex flex-col gap-2 rounded-3xl border border-night-line bg-night-card p-[22px] text-night-ink transition-colors hover:border-night-edge md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-6 md:rounded-[28px] md:p-10"
             >
               <span className="flex min-w-0 flex-col gap-2 md:gap-3">
-                <span className={rowLabel}>{t("next")}</span>
+                <span data-reveal="type" className={`${rowLabel} self-start`} style={chars(t("next"))}>{t("next")}</span>
                 <span className="flex items-center justify-between gap-4">
                   <span className="flex items-center gap-3 font-display text-[26px] font-semibold md:gap-3.5 md:text-[44px]">
                     <span aria-hidden="true" className="size-2.5 rounded-full md:size-3" style={{ background: next.accent }} />

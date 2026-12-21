@@ -5,6 +5,7 @@ import { ShotGallery } from "@/features/projects/components/ShotGallery";
 import { cardShotKind, shotList } from "@/features/projects/lib/shots";
 import { Link } from "@/i18n/navigation";
 import { NightStatus } from "./NightStatus";
+import { TiltCard } from "@/components/motion/TiltCard";
 
 // The projects on a desktop: the first one wide, the rest two to a row, cards of a row equally tall with the button at
 // the bottom. "Learn more" leads to the project's page (decided by Dima on 22.12.2026; earlier the card opened in
@@ -55,7 +56,7 @@ function NightProjectCard({ project, wide }: { project: Project; wide: boolean }
   // The wide card: text beside the screens, the button held at the bottom of the text.
   if (wide) {
     return (
-      <article className="col-span-2 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-10 rounded-3xl border border-night-line bg-night-card p-8">
+      <TiltCard max={2} reveal className="col-span-2 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-10 rounded-3xl border border-night-line bg-night-card p-8">
         <div className="flex min-w-0 flex-col gap-4">
           {title}
           {tagline}
@@ -63,18 +64,18 @@ function NightProjectCard({ project, wide }: { project: Project; wide: boolean }
           <div className="mt-auto">{foot}</div>
         </div>
         <div className="min-w-0">{screens}</div>
-      </article>
+      </TiltCard>
     );
   }
   // A card of a row of two shares its rows with its neighbour (subgrid): titles, texts and buttons line up across the
   // row.
   return (
-    <article className="row-span-5 grid grid-rows-subgrid gap-y-4 rounded-3xl border border-night-line bg-night-card p-8">
+    <TiltCard max={3} reveal className="row-span-5 grid grid-rows-subgrid gap-y-4 rounded-3xl border border-night-line bg-night-card p-8">
       {screens}
       {title}
       {tagline}
       {about}
       {foot}
-    </article>
+    </TiltCard>
   );
 }

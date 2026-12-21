@@ -16,7 +16,7 @@ export function NightContact() {
   const row = (mono: boolean) =>
     `flex min-h-14 w-full items-center justify-between gap-4 border-b border-night-line text-start text-base text-night-ink transition-colors hover:text-lime md:min-h-0 md:border-0 md:py-3 md:font-label md:text-sm md:text-lime ${mono ? "font-label text-sm" : ""}`;
   return (
-    <footer id="night-contact" className="flex scroll-mt-4 flex-col gap-6 pb-12 pt-16 md:pb-16 md:pt-24">
+    <footer id="night-contact" data-reveal="up" className="flex scroll-mt-4 flex-col gap-6 pb-12 pt-16 md:pb-16 md:pt-24">
       <div className="flex flex-col gap-6 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-8">
         <h2 className="font-display text-[34px] font-semibold leading-[1.05] md:text-[clamp(36px,5vw,64px)]">{t("title")}</h2>
         <ul className="flex flex-col border-t border-night-line md:flex-row md:flex-wrap md:gap-x-7 md:border-0">

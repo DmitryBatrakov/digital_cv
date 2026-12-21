@@ -71,12 +71,12 @@ export function CardsProjectPage({ project }: { project: Project }) {
             </div>
           </section>
 
-          <section id="cards-story" className={card}>
+          <section id="cards-story" data-reveal="up" className={card}>
             <h2 className={cardTitle}>{t("about")}</h2>
             <p className="text-[17px] leading-[1.55] text-cards-text md:text-lg">{text("about")}</p>
           </section>
 
-          <section id="cards-features" className={card}>
+          <section id="cards-features" data-reveal="up" className={card}>
             <h2 className={cardTitle}>{t("features")}</h2>
             {asGroups(text.raw("groups")).map((group, index) => (
               <div key={index} className="flex flex-col">
@@ -93,7 +93,7 @@ export function CardsProjectPage({ project }: { project: Project }) {
             ))}
           </section>
 
-          <section id="cards-stack" className={card}>
+          <section id="cards-stack" data-reveal="up" className={card}>
             <h2 className={cardTitle}>{t("stack")}</h2>
             <ul className="flex flex-wrap gap-2">
               {project.stack.map((item) => (
@@ -105,7 +105,7 @@ export function CardsProjectPage({ project }: { project: Project }) {
             <p className="text-[13px] text-cards-muted">{t("personal")}</p>
           </section>
 
-          <section id="cards-next" className="scroll-mt-4">
+          <section id="cards-next" data-reveal="up" className="scroll-mt-4">
             <Link
               href={`/projects/${next.id}`}
               className="group flex flex-col gap-2 rounded-[26px] p-6 transition-opacity hover:opacity-90 md:rounded-[32px] md:p-10"

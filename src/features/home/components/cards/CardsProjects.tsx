@@ -12,14 +12,14 @@ export function CardsProjects() {
   const project = useTranslations("project");
   return (
     <section id="cards-projects" className="flex scroll-mt-4 flex-col gap-3 md:gap-6">
-      <div className="mt-5 px-1.5 md:mt-10 md:px-2">
+      <div data-reveal="up" className="mt-5 px-1.5 md:mt-10 md:px-2">
         <h2 className="text-[28px] font-bold tracking-[-0.03em] md:text-4xl">{t("title")}</h2>
         <p className="mt-1 text-[15px] leading-normal text-cards-muted md:mt-2 md:text-base">{t("note")}</p>
       </div>
 
       <div className="flex flex-col gap-3 md:hidden">
         {PROJECTS.map((item) => (
-          <article key={item.id} className="flex min-h-[206px] flex-col gap-2 rounded-3xl p-[18px]" style={{ background: item.light.tint }}>
+          <article key={item.id} data-reveal="up" className="flex min-h-[206px] flex-col gap-2 rounded-3xl p-[18px]" style={{ background: item.light.tint }}>
             <h3 className="text-[28px] font-bold leading-none tracking-[-0.03em]">{item.name}</h3>
             <p className="text-[15px] leading-[1.4]" style={{ color: item.light.ink }}>{project(`${item.id}.tagline`)}</p>
             <CardsStatus project={item} />

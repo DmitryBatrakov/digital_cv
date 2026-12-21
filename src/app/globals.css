@@ -79,3 +79,112 @@ html {
 [tabindex="-1"]:focus {
   outline: none;
 }
+
+/* ---- Motion of the whole site (decided by Dima on 22.12.2026). Reduced motion keeps only fades. ---- */
+
+:root {
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Theme switch: the browser's own crossfade is off; the new layout grows as a circle from the theme button
+   (src/lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Moving between pages: the new page fades in, rising a little (src/app/[locale]/template.tsx). */
+.page-in {
+  animation: page-in 320ms var(--ease-out) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* First screen: the name appears letter by letter (src/components/motion/Letters.tsx), the dark theme's role line is
+   printed. Only on the first look: not again after a theme switch. */
+.intro-letter {
+  display: inline-block;
+  animation: letter-in 480ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i) * 32ms);
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    translate: 0 0.32em;
+  }
+}
+.intro-type {
+  animation: type-in calc(var(--chars) * 28ms) steps(var(--chars), end) both;
+}
+html[data-intro-done] .intro-letter,
+html[data-intro-done] .intro-type {
+  animation: none;
+}
+
+/* Scroll reveal (src/components/motion/ScrollReveal.tsx). "up" rises with `translate`, so a card's lean
+   (`transform`, TiltCard) stays its own; "type" prints from the start of the line. */
+.reveal-wait[data-reveal="up"] {
+  opacity: 0;
+  translate: 0 24px;
+}
+.reveal-in[data-reveal="up"] {
+  transition:
+    opacity 500ms var(--ease-out) var(--reveal-delay, 0ms),
+    translate 500ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal-wait[data-reveal="type"] {
+  clip-path: inset(0 100% 0 0);
+}
+[dir="rtl"] .reveal-wait[data-reveal="type"] {
+  clip-path: inset(0 0 0 100%);
+}
+.reveal-in[data-reveal="type"] {
+  animation: type-in calc(var(--chars) * 40ms) steps(var(--chars), end) var(--reveal-delay, 0ms) both;
+}
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes type-in-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+[dir="rtl"] .reveal-in[data-reveal="type"],
+[dir="rtl"] .intro-type {
+  animation-name: type-in-rtl;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-in,
+  .intro-letter,
+  .intro-type,
+  .reveal-in[data-reveal="type"] {
+    animation-name: fade-in;
+    animation-timing-function: var(--ease-out);
+  }
+  .reveal-wait[data-reveal="up"] {
+    translate: none;
+  }
+  .reveal-wait[data-reveal="type"] {
+    clip-path: none;
+    opacity: 0;
+  }
+}

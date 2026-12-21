@@ -10,6 +10,7 @@ import { cardShotKind, shotList } from "@/features/projects/lib/shots";
 import { asGroups } from "@/features/projects/lib/groups";
 import { PROJECTS, type Project, type ProjectId } from "@/features/projects/lib/projects";
 import { CardsStatus } from "./CardsStatus";
+import { TiltCard } from "@/components/motion/TiltCard";
 
 // The projects on a desktop: one strip per project in its own colour, the picture switching sides from strip to
 // strip, the button at the bottom of the text. "Learn more" opens a strip in place, one at a time.
@@ -42,7 +43,7 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
   // Two rows: the text with the button held at its bottom beside the picture, and below it what "Learn more" opens,
   // growing in place — so opening a strip never moves its button.
   return (
-    <article className={`grid gap-x-12 ${flipped ? "grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"} rounded-[32px] p-[clamp(28px,4vw,56px)]`} style={{ background: tint }}>
+    <TiltCard max={1} reveal className={`grid gap-x-12 ${flipped ? "grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"} rounded-[32px] p-[clamp(28px,4vw,56px)]`} style={{ background: tint }}>
       <div className={`row-start-1 flex min-w-0 flex-col gap-[18px] ${flipped ? "col-start-2" : "col-start-1"}`}>
         <h3 className="text-5xl font-bold leading-none tracking-[-0.03em]">{project.name}</h3>
         <p className="text-[21px] font-medium leading-[1.4]">{text("tagline")}</p>
@@ -92,6 +93,6 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
           <p className="text-[13px]" style={{ color: ink }}>{t("personal")}</p>
         </div>
       </Collapse>
-    </article>
+    </TiltCard>
   );
 }

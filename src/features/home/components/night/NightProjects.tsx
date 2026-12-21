@@ -13,7 +13,7 @@ export function NightProjects() {
   const project = useTranslations("project");
   return (
     <section id="night-projects" className="scroll-mt-4 pb-16 pt-12 md:pb-24 md:pt-0">
-      <div className="flex items-baseline justify-between gap-4">
+      <div data-reveal="up" className="flex items-baseline justify-between gap-4">
         <h2 className="font-display text-[26px] font-medium md:text-[28px]">{t("title")}</h2>
         <span className="font-label text-xs text-night-muted md:hidden">{t("swipe")}</span>
       </div>
