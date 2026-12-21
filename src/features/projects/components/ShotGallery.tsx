@@ -145,50 +145,81 @@ type LightboxProps = {
   onClose: () => void;
 };
 
-// The full-screen view: one screen at a time over a dark ground, paged with the arrows (on screen and on the
-// keyboard) or a swipe, closed with the cross, Escape or a tap beside the picture. A native <dialog>, so focus stays
-// inside while it is open and comes back to the picture it was opened from.
-// Motion (globals.css, .lightbox): the view slides up from the bottom over a fading dark ground and back down,
-// quicker on the way out; the next screen comes in from the side it is paged from.
+// The view's motion, played from script (Web Animations) so it is the same in every browser: it slides up from the
+// bottom over a dark ground that fades in, and back down — quicker — when closed. Values follow the motion tokens in
+// globals.css. With reduced motion the view fades instead of sliding.
+const SHEET_ENTER = 420;
+const SHEET_EXIT = 280;
+const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
+const GROUND = ["rgb(11 12 14 / 0)", "rgb(11 12 14 / 0.94)"];
+
+function sheetFrames(entering: boolean): Keyframe[] {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const away = reduced ? { opacity: 0 } : { transform: "translateY(100%)" };
+  const shown = reduced ? { opacity: 1 } : { transform: "none" };
+  return entering ? [away, shown] : [shown, away];
+}
+
+// The full-screen view: the screens stand in a row and the row slides to the one shown, paged with the arrows (on
+// screen and on the keyboard) or a swipe; closed with the cross, Escape or a tap beside the picture. A native
+// <dialog>, so focus stays inside while it is open and comes back to the picture it was opened from.
 function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps) {
   const t = useTranslations("gallery");
   const dialog = useRef<HTMLDialogElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const start = useRef<number | null>(null);
-  // Which way the last page went: +1 forward, -1 back, 0 for the screen it opened on (no slide).
-  const [direction, setDirection] = useState(0);
+  const closing = useRef(false);
+  // The row slides only once it is paged: the view opens straight on the tapped screen.
+  const [paging, setPaging] = useState(false);
 
   useEffect(() => {
     const element = dialog.current;
-    if (!element) return;
-    if (open && !element.open) element.showModal();
-    if (!open && element.open) element.close();
+    if (!open || !element || element.open) return;
+    element.showModal();
+    const timing = { duration: SHEET_ENTER, easing: EASE_OUT };
+    element.animate({ backgroundColor: GROUND }, timing);
+    stage.current?.animate(sheetFrames(true), timing);
   }, [open]);
 
   if (shots.length === 0) return null;
   const step = (by: number) => {
-    setDirection(by);
+    setPaging(true);
     onIndex((index + by + shots.length) % shots.length);
   };
   // "Forward" is to the left in a right-to-left page, for the arrow keys and the swipe alike.
   const forward = (towardsRight: boolean) => (towardsRight !== isRtl() ? 1 : -1);
-  // Closing tells the card at once — by the cross, a tap outside or Escape (cancel) — and again on the dialog's own
-  // close event, which comes later; telling it twice changes nothing.
+  // The card learns at once that the view is closed — and again from the dialog's own close event; twice is harmless.
   const finish = () => {
-    setDirection(0);
+    setPaging(false);
     onClose();
   };
   const close = () => {
-    dialog.current?.close();
-    finish();
+    const element = dialog.current;
+    if (!element?.open || closing.current) return;
+    closing.current = true;
+    const timing = { duration: SHEET_EXIT, easing: EASE_OUT, fill: "forwards" as const };
+    const ground = element.animate({ backgroundColor: [...GROUND].reverse() }, timing);
+    const sheet = stage.current?.animate(sheetFrames(false), timing);
+    // Closed when the slide ends, or after its time in a tab that does not draw (a background tab).
+    const done = Promise.race([ground.finished, new Promise((resolve) => setTimeout(resolve, SHEET_EXIT + 80))]);
+    done.finally(() => {
+      element.close();
+      ground.cancel();
+      sheet?.cancel();
+      closing.current = false;
+      finish();
+    });
   };
-  const shot = shots[index];
-  const control = "inline-flex size-12 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,scale] duration-(--motion-press) ease-out hover:bg-white/20 active:scale-[0.94]";
+  const control = "inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,scale] duration-(--motion-press) ease-out hover:bg-white/20 active:scale-[0.94]";
 
   return (
     <dialog
       ref={dialog}
       aria-label={t("dialog", { name })}
-      onCancel={finish}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
       onClose={finish}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") step(forward(true));
@@ -206,9 +237,9 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
         start.current = null;
         if (Math.abs(moved) > SWIPE) step(forward(moved < 0));
       }}
-      className="lightbox m-0 h-dvh max-h-none w-screen max-w-none p-0 text-white"
+      className="m-0 h-dvh max-h-none w-screen max-w-none bg-[rgb(11_12_14/0.94)] p-0 text-white backdrop:bg-transparent"
     >
-      <div className="lightbox-stage flex h-full flex-col items-center justify-center gap-4 p-4 md:p-8" onClick={(event) => event.target === event.currentTarget && close()}>
+      <div ref={stage} className="flex h-full flex-col gap-4 p-4 md:p-8">
         <div className="flex w-full items-center justify-between">
           <span className="text-sm tabular-nums text-white/70">{t("counter", { n: index + 1, total: shots.length })}</span>
           <button type="button" aria-label={t("close")} onClick={close} className={control}>
@@ -217,22 +248,37 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
             </svg>
           </button>
         </div>
-        <div className="flex min-h-0 flex-1 items-center justify-center gap-3 self-stretch">
+        <div className="flex min-h-0 flex-1 items-center gap-3">
           {shots.length > 1 && (
-            <button type="button" aria-label={t("prev")} onClick={() => step(-1)} className={`${control} hidden shrink-0 md:inline-flex`}>
+            <button type="button" aria-label={t("prev")} onClick={() => step(-1)} className={`${control} hidden md:inline-flex`}>
               <ArrowBack size={20} />
             </button>
           )}
-          <ScreenSlot
-            key={index}
-            kind={shot.kind}
-            label={shot.label}
-            className={`select-none rounded-3xl bg-[#1e2127] font-label text-[#9a9da3] ${direction > 0 ? "lightbox-next" : direction < 0 ? "lightbox-prev" : ""} ${
-              shot.kind === "phone" ? "h-[min(100%,82svh)] max-w-full" : "w-[min(100%,calc(78svh*1.6))]"
-            }`}
-          />
+          <div className="h-full min-w-0 flex-1 overflow-hidden" onClick={(event) => event.target === event.currentTarget && close()}>
+            <div
+              className={`flex h-full ${paging ? "duration-(--motion-slide) ease-out motion-safe:transition-transform" : ""}`}
+              style={{ transform: `translateX(calc(${index * 100}% * var(--slide-dir, -1)))` }}
+            >
+              {shots.map((shot, at) => (
+                <div
+                  key={shot.label}
+                  aria-hidden={at !== index}
+                  onClick={(event) => event.target === event.currentTarget && close()}
+                  className="flex h-full w-full shrink-0 items-center justify-center px-1"
+                >
+                  <ScreenSlot
+                    kind={shot.kind}
+                    label={shot.label}
+                    className={`select-none rounded-3xl bg-[#1e2127] font-label text-[#9a9da3] ${
+                      shot.kind === "phone" ? "h-[min(100%,82svh)] max-w-full" : "w-[min(100%,calc(78svh*1.6))]"
+                    }`}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
           {shots.length > 1 && (
-            <button type="button" aria-label={t("next")} onClick={() => step(1)} className={`${control} hidden shrink-0 md:inline-flex`}>
+            <button type="button" aria-label={t("next")} onClick={() => step(1)} className={`${control} hidden md:inline-flex`}>
               <ArrowForward size={20} />
             </button>
           )}
