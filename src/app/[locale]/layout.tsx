@@ -28,7 +28,8 @@ export default async function RootLayout({ children, params }: Props) {
   setRequestLocale(locale);
   return (
     // The theme is set on <html> by THEME_SCRIPT before the first paint, so React finds an attribute it did not render.
-    <html lang={locale} dir={directionOf(locale)} className={FONT_VARIABLES} suppressHydrationWarning>
+    // data-scroll-behavior: smooth scrolling is for links within a page; moving to another page starts at its top at once.
+    <html lang={locale} dir={directionOf(locale)} className={FONT_VARIABLES} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

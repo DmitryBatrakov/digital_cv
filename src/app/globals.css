@@ -63,6 +63,14 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Links to a section of the page ("View projects", the header) glide to it; with reduced motion they jump. A theme
+   switch jumps on purpose (src/lib/theme.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* The screenshot carousels (in a card and full screen) slide the other way in a right-to-left page. */
 :root { --slide-dir: -1; }
 [dir="rtl"] { --slide-dir: 1; }

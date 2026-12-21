@@ -238,7 +238,7 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
       finish();
     });
   };
-  const control = "inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,scale] duration-(--motion-press) ease-out hover:bg-white/20 active:scale-[0.94]";
+  const control = "size-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,scale] duration-(--motion-press) ease-out hover:bg-white/20 active:scale-[0.94]";
 
   return (
     <dialog
@@ -265,12 +265,12 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
         start.current = null;
         if (Math.abs(moved) > SWIPE) step(forward(moved < 0));
       }}
-      className="m-0 h-dvh max-h-none w-screen max-w-none bg-[rgb(11_12_14/0.94)] p-0 text-white backdrop:bg-transparent"
+      className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden overscroll-contain bg-[rgb(11_12_14/0.94)] p-0 text-white backdrop:bg-transparent"
     >
       <div ref={stage} className="flex h-full flex-col gap-4 p-4 md:p-8">
         <div className="flex w-full items-center justify-between">
           <span className="text-sm tabular-nums text-white/70">{t("counter", { n: index + 1, total: shots.length })}</span>
-          <button type="button" aria-label={t("close")} onClick={close} className={control}>
+          <button type="button" aria-label={t("close")} onClick={close} className={`${control} inline-flex`}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -282,7 +282,7 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
               <ArrowBack size={20} />
             </button>
           )}
-          <div className="h-full min-w-0 flex-1 overflow-hidden" onClick={(event) => event.target === event.currentTarget && close()}>
+          <div className="min-w-0 flex-1 self-stretch overflow-hidden" onClick={(event) => event.target === event.currentTarget && close()}>
             <div
               className={`flex h-full ${paging ? "duration-(--motion-slide) ease-out motion-safe:transition-transform" : ""}`}
               style={{ transform: `translateX(calc(${index * 100}% * var(--slide-dir, -1)))` }}
@@ -292,13 +292,13 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
                   key={shot.label}
                   aria-hidden={at !== index}
                   onClick={(event) => event.target === event.currentTarget && close()}
-                  className="flex h-full w-full shrink-0 items-center justify-center px-1"
+                  className="flex h-full w-full shrink-0 items-center justify-center px-1 [container-type:size]"
                 >
                   <ScreenSlot
                     kind={shot.kind}
                     label={shot.label}
                     className={`select-none rounded-3xl bg-[#1e2127] font-label text-[#9a9da3] ${
-                      shot.kind === "phone" ? "h-[min(100%,82svh)] max-w-full" : "w-[min(100%,calc(78svh*1.6))]"
+                      shot.kind === "phone" ? "h-[min(100cqh,calc(100cqw*844/390))]" : "w-[min(100cqw,calc(100cqh*1440/900))]"
                     }`}
                   />
                 </div>

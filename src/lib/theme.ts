@@ -54,5 +54,5 @@ export function setTheme(theme: Theme): void {
   const stretches = stretchesOf(LAYOUT[theme]);
   const index = Math.min(place.index, stretches.length - 2);
   const top = stretches[index] + place.progress * (stretches[index + 1] - stretches[index]);
-  window.scrollTo({ top: Math.round(top) });
+  window.scrollTo({ top: Math.round(top), behavior: "instant" });
 }
