@@ -119,7 +119,7 @@ html {
   }
 }
 .intro-type {
-  animation: type-in calc(var(--chars) * 28ms) steps(var(--chars), end) both;
+  animation: type-in calc(var(--chars) * var(--type-step, 28ms)) steps(var(--chars), end) var(--type-delay, 0ms) both;
 }
 html[data-intro-done] .intro-letter,
 html[data-intro-done] .intro-type {

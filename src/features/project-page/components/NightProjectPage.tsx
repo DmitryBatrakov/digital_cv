@@ -53,7 +53,13 @@ export function NightProjectPage({ project }: { project: Project }) {
             <div className="flex min-w-0 flex-col gap-3.5 md:gap-5">
               <h1 className="flex items-center gap-3.5 font-display text-[44px] font-semibold leading-none md:gap-6 md:text-[clamp(56px,7vw,88px)] md:tracking-[-0.02em]">
                 <span aria-hidden="true" className="size-3 shrink-0 rounded-full md:size-[18px]" style={{ background: project.accent }} />
-                {project.name}
+                {/* The name is printed like a terminal line as the page opens (decided by Dima on 22.12.2026). */}
+                <span
+                  className="intro-type"
+                  style={{ "--chars": project.name.length, "--type-step": "80ms", "--type-delay": "150ms" } as React.CSSProperties}
+                >
+                  {project.name}
+                </span>
               </h1>
               <p className="max-w-[720px] text-xl leading-[1.4] md:text-2xl">{text("tagline")}</p>
             </div>
