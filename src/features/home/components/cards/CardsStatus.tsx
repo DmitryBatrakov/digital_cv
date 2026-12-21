@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { ArrowOut } from "@/components/icons";
 import type { Project } from "@/features/projects/lib/projects";
 
 // Where a project's site would be: the link to it, or — without a public site — its status on a white pill.
@@ -6,8 +7,9 @@ export function CardsStatus({ project, className = "self-start" }: { project: Pr
   const t = useTranslations("status");
   if (project.site) {
     return (
-      <a href={project.site.href} className={`${className} inline-flex items-center whitespace-nowrap py-1.5 text-[15px] font-medium underline-offset-4 hover:underline`} style={{ color: project.light.ink }}>
+      <a href={project.site.href} className={`${className} inline-flex items-center gap-1.5 whitespace-nowrap py-1.5 text-[15px] font-medium underline-offset-4 hover:underline`} style={{ color: project.light.ink }}>
         {project.site.label}
+        <ArrowOut size={15} />
       </a>
     );
   }

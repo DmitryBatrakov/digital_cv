@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { ArrowOut } from "@/components/icons";
 import type { Project } from "@/features/projects/lib/projects";
 
 type Size = "small" | "medium" | "large";
@@ -12,8 +13,9 @@ export function NightStatus({ project, size = "medium" }: { project: Project; si
   const t = useTranslations("status");
   if (project.site) {
     return (
-      <a href={project.site.href} className={`inline-flex items-center whitespace-nowrap py-1 font-label ${LINK[size]} text-lime underline-offset-4 hover:underline`}>
+      <a href={project.site.href} className={`inline-flex items-center gap-1.5 whitespace-nowrap py-1 font-label ${LINK[size]} text-lime underline-offset-4 hover:underline`}>
         {project.site.label}
+        <ArrowOut size={size === "large" ? 16 : 14} />
       </a>
     );
   }
