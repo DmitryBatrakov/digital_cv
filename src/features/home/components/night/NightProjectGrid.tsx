@@ -36,8 +36,8 @@ function NightProjectCard({ project, wide, open, onToggle }: CardProps) {
   const detailsId = `night-details-${project.id}`;
 
   const screens = project.mobileOnly ? (
-    <div className="flex aspect-[1440/900] justify-center gap-4 rounded-2xl bg-night-slot p-5">
-      {[1, 2].map((n) => (
+    <div className="flex aspect-[1440/900] items-center justify-center gap-3 rounded-2xl bg-night-slot px-3 py-2">
+      {[1, 2, 3].map((n) => (
         <ScreenSlot key={n} kind="phone" label={t("screen", { name: project.name, n })} className="h-full rounded-[18px] bg-night-shot font-label text-[11px] text-night-muted" />
       ))}
     </div>
