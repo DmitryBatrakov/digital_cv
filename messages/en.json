@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "Dmitry Batrakov · Full-stack developer",
+    "description": "Full-stack developer with 4 years of commercial experience. Web apps, SaaS, AI agents and automations."
+  },
+  "nav": {
+    "projects": "Projects",
+    "about": "About me",
+    "contact": "Contacts",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "language": "Language: {name}"
+  },
+  "hero": {
+    "role": "Full-stack developer · 4 years of commercial experience",
+    "firstName": "Dmitry",
+    "lastName": "Batrakov",
+    "contact": "Contact me",
+    "resume": "Resume (PDF)",
+    "viewProjects": "View projects"
+  },
+  "projects": {
+    "title": "Projects",
+    "note": "These are my own products. Client work stays under NDA.",
+    "swipe": "swipe sideways",
+    "more": "Learn more",
+    "less": "Show less",
+    "next": "Next project",
+    "back": "Projects",
+    "logo": "{name} logo",
+    "screen": "{name}, screen {n}",
+    "personal": "Personal project, private repository",
+    "about": "About the project",
+    "features": "Features",
+    "stack": "Stack"
+  },
+  "status": {
+    "inDevelopment": "In development",
+    "internalTool": "Internal tool"
+  },
+  "about": {
+    "title": "About me",
+    "years": "4 years",
+    "yearsLabel": "of commercial full-stack experience",
+    "text": "Full-stack developer with 4 years of commercial experience. I build web apps, SaaS products, AI agents and automations end to end. I work with private clients and as a contractor in company teams. I use AI throughout my work to speed up development.",
+    "short": "I build web apps, SaaS products, AI agents and automations end to end. I work with private clients and as a contractor in company teams. I use AI throughout my work to speed up development."
+  },
+  "contact": {
+    "title": "Get in touch",
+    "resume": "Resume (PDF)"
+  },
+  "footer": {
+    "copyright": "© {year} Dmitry Batrakov"
+  },
+  "project": {
+    "pinyup": {
+      "tagline": "A map of people nearby who are free tonight.",
+      "about": "Pinyup helps you find company for the evening. You drop a meeting spot on the map, and people nearby can join you.",
+      "groups": [
+        { "title": "", "items": ["Map of meetups nearby", "Chat with meetup participants", "Sign-in with Telegram", "Push notifications", "Profile photo moderation", "Location stays on the phone", "Multilingual interface"] }
+      ]
+    },
+    "galley": {
+      "tagline": "A tool for automated Instagram content creation.",
+      "about": "The app builds a content plan, writes posts with AI and prepares on-brand slides. I built it to run social media for my own projects.",
+      "groups": [
+        { "title": "", "items": ["Content plan weeks ahead", "Automatic post generation with AI", "Slides on brand templates", "Scheduled publishing", "Post analytics", "Generation cost control"] }
+      ]
+    },
+    "banka": {
+      "tagline": "An app for personal and family budgets.",
+      "about": "You and your family keep track of your finances in one app.",
+      "groups": [
+        { "title": "", "items": ["Personal and family budgets", "Recurring payments and subscriptions", "Spending analytics", "Budgets in different currencies", "Sign-in with an email code or a passkey", "Multilingual interface"] }
+      ]
+    },
+    "kineo": {
+      "tagline": "A logistics platform for moves in the B2C and B2B segments.",
+      "about": "Individuals and businesses book a move and see the price right away. Orders go to moving companies and independent carriers.",
+      "groups": [
+        { "title": "For customers", "items": ["Instant online moving quote", "Home and office moves", "Ordering without sign-up"] },
+        { "title": "For carriers", "items": ["Sign-up with document verification", "Live feed of new orders", "Booking and buying orders", "Fleet in the personal dashboard", "Order analytics"] },
+        { "title": "", "items": ["Multilingual interface"] }
+      ]
+    },
+    "lumi": {
+      "tagline": "Online sessions with a psychologist, therapist or coach.",
+      "about": "Lumi helps people find a psychologist, therapist or coach and have a session online. Specialists find new clients on the platform and run their practice there.",
+      "groups": [
+        { "title": "For clients", "items": ["Specialist catalog with filters", "Online session booking", "Cancelling and rescheduling sessions", "In-app and email notifications"] },
+        { "title": "For specialists", "items": ["Application form with diploma upload", "Catalog profile", "Schedule editor", "Dashboard", "Session calendar", "Client list", "Statistics", "Inbox with new bookings"] },
+        { "title": "", "items": ["Multilingual interface"] }
+      ]
+    }
+  }
+}

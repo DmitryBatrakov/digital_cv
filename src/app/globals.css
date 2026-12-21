@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Font stacks: each theme's font first, Rubik after it for Hebrew letters (src/lib/fonts.ts). */
+@theme {
+  --font-display: var(--font-unbounded), var(--font-rubik), sans-serif;
+  --font-text: var(--font-golos), var(--font-rubik), system-ui, sans-serif;
+  --font-label: var(--font-mono), var(--font-rubik), monospace;
+  --font-cards: var(--font-onest), var(--font-rubik), system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
