@@ -48,3 +48,7 @@ html[data-theme="dark"] {
 html {
   -webkit-text-size-adjust: 100%;
 }
+
+/* The screenshot carousel slides the other way in a right-to-left page. */
+:root { --slide-dir: -1; }
+[dir="rtl"] { --slide-dir: 1; }

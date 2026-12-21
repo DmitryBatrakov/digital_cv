@@ -38,6 +38,14 @@
     "inDevelopment": "בפיתוח",
     "internalTool": "כלי פנימי"
   },
+  "gallery": {
+    "open": "פתיחת {label} במסך מלא",
+    "close": "סגירה",
+    "prev": "המסך הקודם",
+    "next": "המסך הבא",
+    "counter": "{n} מתוך {total}",
+    "dialog": "המסכים של {name}"
+  },
   "about": {
     "title": "קצת עליי",
     "years": "4 שנים",

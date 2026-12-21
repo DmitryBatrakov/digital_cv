@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Chevron } from "@/components/icons";
 import { SwapLabel } from "@/components/SwapLabel";
-import { ScreenSlot } from "@/features/projects/components/ScreenSlot";
+import { ShotGallery } from "@/features/projects/components/ShotGallery";
+import { cardShotKind, shotNumbers } from "@/features/projects/lib/shots";
 import { asGroups } from "@/features/projects/lib/groups";
 import { PROJECTS, type Project, type ProjectId } from "@/features/projects/lib/projects";
 import { CardsStatus } from "./CardsStatus";
@@ -35,11 +36,12 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
   const text = useTranslations(`project.${project.id}`);
   const { tint, shot, ink, dot } = project.light;
   const detailsId = `cards-details-${project.id}`;
+  const kind = cardShotKind(project);
 
   // Two rows: the text with the button held at its bottom beside the picture, and below it what "Learn more" opens —
   // so opening a strip never moves its button.
   return (
-    <article className="grid grid-cols-2 gap-x-12 gap-y-[18px] rounded-[32px] p-[clamp(28px,4vw,56px)]" style={{ background: tint }}>
+    <article className={`grid gap-x-12 ${flipped ? "grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"} gap-y-[18px] rounded-[32px] p-[clamp(28px,4vw,56px)]`} style={{ background: tint }}>
       <div className={`row-start-1 flex min-w-0 flex-col gap-[18px] ${flipped ? "col-start-2" : "col-start-1"}`}>
         <h3 className="text-5xl font-bold leading-none tracking-[-0.03em]">{project.name}</h3>
         <p className="text-[21px] font-medium leading-[1.4]">{text("tagline")}</p>
@@ -59,15 +61,16 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
         </div>
       </div>
       <div className={`row-start-1 min-w-0 ${flipped ? "col-start-1" : "col-start-2"}`}>
-        {project.mobileOnly ? (
-          <div className="flex aspect-[1440/900] items-center justify-center gap-3 rounded-[20px] px-3 py-2" style={{ background: shot }}>
-            {[1, 2, 3].map((n) => (
-              <ScreenSlot key={n} kind="phone" label={t("screen", { name: project.name, n })} className="h-full rounded-[22px] bg-white" style={{ color: ink }} />
-            ))}
-          </div>
-        ) : (
-          <ScreenSlot kind="desktop" label={t("screen", { name: project.name, n: 1 })} className="w-full rounded-[20px]" style={{ background: shot, color: ink }} />
-        )}
+        <ShotGallery
+          name={project.name}
+          shots={shotNumbers(project, kind).map((n) => ({ kind, label: t("screen", { name: project.name, n }) }))}
+          layout={kind === "phone" ? "row" : "carousel"}
+          look={
+            kind === "phone"
+              ? { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "rounded-[22px] bg-white", slotStyle: { color: ink } }
+              : { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "", slotStyle: { color: ink } }
+          }
+        />
       </div>
       {open && (
         <div id={detailsId} className={`row-start-2 flex min-w-0 flex-col gap-3.5 border-t border-cards-ink/10 pt-[18px] ${flipped ? "col-start-2" : "col-start-1"}`}>

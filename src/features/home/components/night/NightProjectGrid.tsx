@@ -6,7 +6,8 @@ import { Chevron } from "@/components/icons";
 import { SwapLabel } from "@/components/SwapLabel";
 import { asGroups } from "@/features/projects/lib/groups";
 import { PROJECTS, type Project, type ProjectId } from "@/features/projects/lib/projects";
-import { ScreenSlot } from "@/features/projects/components/ScreenSlot";
+import { ShotGallery } from "@/features/projects/components/ShotGallery";
+import { cardShotKind, shotNumbers } from "@/features/projects/lib/shots";
 import { NightStatus } from "./NightStatus";
 
 // The projects on a desktop: the first one wide, the rest two to a row, cards of a row equally tall with the button at
@@ -36,14 +37,18 @@ function NightProjectCard({ project, wide, open, onToggle }: CardProps) {
   const text = useTranslations(`project.${project.id}`);
   const detailsId = `night-details-${project.id}`;
 
-  const screens = project.mobileOnly ? (
-    <div className="flex aspect-[1440/900] items-center justify-center gap-3 rounded-2xl bg-night-slot px-3 py-2">
-      {[1, 2, 3].map((n) => (
-        <ScreenSlot key={n} kind="phone" label={t("screen", { name: project.name, n })} className="h-full rounded-[18px] bg-night-shot font-label text-[11px] text-night-muted" />
-      ))}
-    </div>
-  ) : (
-    <ScreenSlot kind="desktop" label={t("screen", { name: project.name, n: 1 })} className="w-full rounded-2xl bg-night-slot font-label text-night-muted" />
+  const kind = cardShotKind(project);
+  const screens = (
+    <ShotGallery
+      name={project.name}
+      shots={shotNumbers(project, kind).map((n) => ({ kind, label: t("screen", { name: project.name, n }) }))}
+      layout={kind === "phone" ? "row" : "carousel"}
+      look={
+        kind === "phone"
+          ? { frame: "rounded-2xl bg-night-slot", slot: "rounded-[18px] bg-night-shot font-label text-[11px] text-night-muted" }
+          : { frame: "rounded-2xl bg-night-slot", slot: "bg-night-slot font-label text-night-muted" }
+      }
+    />
   );
 
   const title = <h3 className={`font-display font-semibold ${wide ? "text-[40px]" : "text-[32px]"}`}>{project.name}</h3>;
@@ -88,7 +93,7 @@ function NightProjectCard({ project, wide, open, onToggle }: CardProps) {
   // row of its own below, so the button stays where it was.
   if (wide) {
     return (
-      <article className="col-span-2 grid grid-cols-2 gap-x-10 gap-y-4 rounded-3xl border border-night-line bg-night-card p-8">
+      <article className="col-span-2 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-10 gap-y-4 rounded-3xl border border-night-line bg-night-card p-8">
         <div className="flex min-w-0 flex-col gap-4">
           {title}
           {tagline}

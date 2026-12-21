@@ -38,6 +38,14 @@
     "inDevelopment": "In development",
     "internalTool": "Internal tool"
   },
+  "gallery": {
+    "open": "Open {label} full screen",
+    "close": "Close",
+    "prev": "Previous screen",
+    "next": "Next screen",
+    "counter": "{n} of {total}",
+    "dialog": "Screens of {name}"
+  },
   "about": {
     "title": "About me",
     "years": "4 years",
@@ -57,39 +65,116 @@
       "tagline": "A map of people nearby who are free tonight.",
       "about": "Pinyup helps you find company for the evening. You drop a meeting spot on the map, and people nearby can join you.",
       "groups": [
-        { "title": "", "items": ["Map of meetups nearby", "Chat with meetup participants", "Sign-in with Telegram", "Push notifications", "Profile photo moderation", "Location stays on the phone", "Multilingual interface"] }
+        {
+          "title": "",
+          "items": [
+            "Map of meetups nearby",
+            "Chat with meetup participants",
+            "Sign-in with Telegram",
+            "Push notifications",
+            "Profile photo moderation",
+            "Location stays on the phone",
+            "Multilingual interface"
+          ]
+        }
       ]
     },
     "galley": {
       "tagline": "A tool for automated Instagram content creation.",
       "about": "The app builds a content plan, writes posts with AI and prepares on-brand slides. I built it to run social media for my own projects.",
       "groups": [
-        { "title": "", "items": ["Content plan weeks ahead", "Automatic post generation with AI", "Slides on brand templates", "Scheduled publishing", "Post analytics", "Generation cost control"] }
+        {
+          "title": "",
+          "items": [
+            "Content plan weeks ahead",
+            "Automatic post generation with AI",
+            "Slides on brand templates",
+            "Scheduled publishing",
+            "Post analytics",
+            "Generation cost control"
+          ]
+        }
       ]
     },
     "banka": {
       "tagline": "An app for personal and family budgets.",
       "about": "You and your family keep track of your finances in one app.",
       "groups": [
-        { "title": "", "items": ["Personal and family budgets", "Recurring payments and subscriptions", "Spending analytics", "Budgets in different currencies", "Sign-in with an email code or a passkey", "Multilingual interface"] }
+        {
+          "title": "",
+          "items": [
+            "Personal and family budgets",
+            "Recurring payments and subscriptions",
+            "Spending analytics",
+            "Budgets in different currencies",
+            "Sign-in with an email code or a passkey",
+            "Multilingual interface"
+          ]
+        }
       ]
     },
     "kineo": {
       "tagline": "A logistics platform for moves in the B2C and B2B segments.",
       "about": "Individuals and businesses book a move and see the price right away. Orders go to moving companies and independent carriers.",
       "groups": [
-        { "title": "For customers", "items": ["Instant online moving quote", "Home and office moves", "Ordering without sign-up"] },
-        { "title": "For carriers", "items": ["Sign-up with document verification", "Live feed of new orders", "Booking and buying orders", "Fleet in the personal dashboard", "Order analytics"] },
-        { "title": "", "items": ["Multilingual interface"] }
+        {
+          "title": "For customers",
+          "items": [
+            "Instant online moving quote",
+            "Home and office moves",
+            "Ordering without sign-up"
+          ]
+        },
+        {
+          "title": "For carriers",
+          "items": [
+            "Sign-up with document verification",
+            "Live feed of new orders",
+            "Booking and buying orders",
+            "Fleet in the personal dashboard",
+            "Order analytics"
+          ]
+        },
+        {
+          "title": "",
+          "items": [
+            "Multilingual interface"
+          ]
+        }
       ]
     },
     "lumi": {
       "tagline": "Online sessions with a psychologist, therapist or coach.",
       "about": "Lumi helps people find a psychologist, therapist or coach and have a session online. Specialists find new clients on the platform and run their practice there.",
       "groups": [
-        { "title": "For clients", "items": ["Specialist catalog with filters", "Online session booking", "Cancelling and rescheduling sessions", "In-app and email notifications"] },
-        { "title": "For specialists", "items": ["Application form with diploma upload", "Catalog profile", "Schedule editor", "Dashboard", "Session calendar", "Client list", "Statistics", "Inbox with new bookings"] },
-        { "title": "", "items": ["Multilingual interface"] }
+        {
+          "title": "For clients",
+          "items": [
+            "Specialist catalog with filters",
+            "Online session booking",
+            "Cancelling and rescheduling sessions",
+            "In-app and email notifications"
+          ]
+        },
+        {
+          "title": "For specialists",
+          "items": [
+            "Application form with diploma upload",
+            "Catalog profile",
+            "Schedule editor",
+            "Dashboard",
+            "Session calendar",
+            "Client list",
+            "Statistics",
+            "Inbox with new bookings"
+          ]
+        },
+        {
+          "title": "",
+          "items": [
+            "Multilingual interface"
+          ]
+        }
       ]
     }
   }
