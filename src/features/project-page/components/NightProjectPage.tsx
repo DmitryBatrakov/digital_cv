@@ -113,8 +113,8 @@ export function NightProjectPage({ project }: { project: Project }) {
                   {project.stack.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full px-2.5 py-1.5 font-label text-xs font-medium md:px-3 md:py-[7px] md:text-[13px]"
-                      style={{ background: withAlpha(project.accent, 0.14), color: project.accent }}
+                      className="rounded-full px-2.5 py-1.5 font-label text-xs font-medium text-night-ink md:px-3 md:py-[7px] md:text-[13px]"
+                      style={{ background: withAlpha(project.accent, 0.14) }}
                     >
                       {item}
                     </li>
