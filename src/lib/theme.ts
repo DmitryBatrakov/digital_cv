@@ -13,8 +13,9 @@ export function isTheme(value: unknown): value is Theme {
 // Runs in <head> before anything is drawn. Kept tiny and self-contained: it is written into every page as is.
 export const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t}catch(e){d.dataset.theme="light"}})();`;
 
-// The sections both layouts share, from the bottom of the page up; their ids are "<layout>-<section>".
-const SECTIONS = ["contact", "about", "projects"] as const;
+// The sections both layouts share, from the bottom of the page up; their ids are "<layout>-<section>". The home page
+// has the first three, a project's page the rest.
+const SECTIONS = ["contact", "about", "projects", "next", "stack", "features", "story", "shots"] as const;
 const LAYOUT: Record<Theme, string> = { light: "cards", dark: "night" };
 
 // Swaps the theme and keeps the visitor where they were: the section they are reading in one layout is brought into

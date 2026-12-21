@@ -16,3 +16,8 @@ export function pageShotKind(project: Project): ShotKind {
 export function shotNumbers(project: Project, kind: ShotKind): number[] {
   return Array.from({ length: project.shots[kind] }, (_, i) => i + 1);
 }
+
+// The screens of a kind as the gallery takes them, each named by `label` from its number.
+export function shotList(project: Project, kind: ShotKind, label: (n: number) => string): { kind: ShotKind; label: string }[] {
+  return shotNumbers(project, kind).map((n) => ({ kind, label: label(n) }));
+}

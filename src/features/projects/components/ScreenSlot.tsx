@@ -14,7 +14,7 @@ export function ScreenSlot({ label, kind, className = "", style }: Props) {
       <span aria-hidden="true">
         {label}
         <br />
-        {kind === "phone" ? "390×844" : "1440×900"}
+        <span dir="ltr">{kind === "phone" ? "390×844" : "1440×900"}</span>
       </span>
     </div>
   );

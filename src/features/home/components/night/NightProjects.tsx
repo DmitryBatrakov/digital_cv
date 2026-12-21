@@ -7,7 +7,7 @@ import { NightProjectGrid } from "./NightProjectGrid";
 import { NightStatus } from "./NightStatus";
 
 // The projects. On a phone, a row of cards to swipe through: logo, name, one line, and "Learn more" leading to the
-// project's page. On a desktop, a grid of cards that open in place (NightProjectGrid).
+// project's page. On a desktop, a grid of cards with the screens, leading to the same pages (NightProjectGrid).
 export function NightProjects() {
   const t = useTranslations("projects");
   const project = useTranslations("project");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PROJECTS, projectById } from "../lib/projects";
-import { cardShotKind, pageShotKind, shotNumbers } from "../lib/shots";
+import { cardShotKind, pageShotKind, shotList, shotNumbers } from "../lib/shots";
 
 describe("project screenshots", () => {
   it("a mobile-only product shows phone screens on the desktop card, the others desktop screens", () => {
@@ -22,5 +22,13 @@ describe("project screenshots", () => {
 
   it("numbers the screens from 1", () => {
     expect(shotNumbers(projectById("banka")!, "phone")).toEqual([1, 2, 3]);
+  });
+
+  it("lists the screens of a kind with their names", () => {
+    expect(shotList(projectById("lumi")!, "desktop", (n) => `Lumi ${n}`)).toEqual([
+      { kind: "desktop", label: "Lumi 1" },
+      { kind: "desktop", label: "Lumi 2" },
+      { kind: "desktop", label: "Lumi 3" },
+    ]);
   });
 });

@@ -6,7 +6,7 @@ import { Chevron } from "@/components/icons";
 import { Collapse } from "@/components/Collapse";
 import { SwapLabel } from "@/components/SwapLabel";
 import { ShotGallery } from "@/features/projects/components/ShotGallery";
-import { cardShotKind, shotNumbers } from "@/features/projects/lib/shots";
+import { cardShotKind, shotList } from "@/features/projects/lib/shots";
 import { asGroups } from "@/features/projects/lib/groups";
 import { PROJECTS, type Project, type ProjectId } from "@/features/projects/lib/projects";
 import { CardsStatus } from "./CardsStatus";
@@ -64,7 +64,7 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
       <div className={`row-start-1 min-w-0 ${flipped ? "col-start-1" : "col-start-2"}`}>
         <ShotGallery
           name={project.name}
-          shots={shotNumbers(project, kind).map((n) => ({ kind, label: t("screen", { name: project.name, n }) }))}
+          shots={shotList(project, kind, (n) => t("screen", { name: project.name, n }))}
           layout={kind === "phone" ? "row" : "carousel"}
           look={
             kind === "phone"

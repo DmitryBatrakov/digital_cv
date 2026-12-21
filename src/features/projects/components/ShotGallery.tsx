@@ -20,7 +20,8 @@ type Props = {
   shots: Shot[];
   // "row": the phone screens of a mobile-only product side by side in one frame, each opening full screen.
   // "carousel": one desktop screen at a time, swiped or paged with arrows, each opening full screen.
-  layout: "row" | "carousel";
+  // "rail": a row wider than the screen to swipe through on a phone, each screen opening full screen.
+  layout: "row" | "carousel" | "rail";
   look: ShotLook;
 };
 
@@ -34,7 +35,9 @@ export function ShotGallery({ name, shots, layout, look }: Props) {
   };
   return (
     <>
-      {layout === "row" ? <ShotRow shots={shots} look={look} onOpen={onOpen} /> : <ShotCarousel shots={shots} look={look} onOpen={onOpen} />}
+      {layout === "row" && <ShotRow shots={shots} look={look} onOpen={onOpen} />}
+      {layout === "carousel" && <ShotCarousel shots={shots} look={look} onOpen={onOpen} />}
+      {layout === "rail" && <ShotRail shots={shots} look={look} onOpen={onOpen} />}
       <Lightbox name={name} shots={shots} open={open} index={index} onIndex={setIndex} onClose={() => setOpen(false)} />
     </>
   );
@@ -64,6 +67,27 @@ function ShotRow({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpe
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+// The screens of a project's page on a phone, in a row to swipe through: phones 220px wide, desktop screens 300px.
+// The frame classes set how far the row reaches past the page's padding.
+function ShotRail({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpen: OpenAt }) {
+  const t = useTranslations("gallery");
+  return (
+    <div className={`flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] ${look.frame}`} style={look.frameStyle}>
+      {shots.map((shot, index) => (
+        <button
+          key={shot.label}
+          type="button"
+          aria-label={t("open", { label: shot.label })}
+          onClick={() => onOpen(index)}
+          className={`shrink-0 snap-start cursor-zoom-in ${shot.kind === "phone" ? "w-[220px]" : "w-[300px]"}`}
+        >
+          <ScreenSlot kind={shot.kind} label={shot.label} className={`w-full ${look.slot}`} style={look.slotStyle} />
+        </button>
+      ))}
     </div>
   );
 }
