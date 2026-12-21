@@ -6,6 +6,7 @@ import { ShotGallery } from "@/features/projects/components/ShotGallery";
 import { asGroups } from "@/features/projects/lib/groups";
 import { nextProject, type Project } from "@/features/projects/lib/projects";
 import { cardShotKind, pageShotKind, shotList } from "@/features/projects/lib/shots";
+import { BackToSection } from "@/components/BackToSection";
 import { Link } from "@/i18n/navigation";
 
 // A project's page in the light theme (the phone layout on the canvas): a card in the project's colour with the name,
@@ -27,13 +28,13 @@ export function CardsProjectPage({ project }: { project: Project }) {
     <div className="min-h-dvh bg-cards font-cards text-cards-ink">
       <div className="mx-auto flex max-w-[960px] flex-col gap-4 px-4 pb-12 pt-3 md:gap-6 md:px-8 md:pb-20 md:pt-6">
         <header className="flex items-center justify-between gap-2 py-0.5">
-          <Link
-            href="/#cards-projects"
+          <BackToSection
+            section="projects"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white pe-4 ps-3 text-[15px] font-medium transition-colors hover:bg-white/70"
           >
             <ArrowBack size={18} />
             {t("back")}
-          </Link>
+          </BackToSection>
           <div className="flex items-center gap-2">
             <CardsThemeButton />
             <CardsLanguageMenu />

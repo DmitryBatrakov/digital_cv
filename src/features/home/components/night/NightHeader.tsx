@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Sun } from "@/components/icons";
+import { SectionLink } from "@/components/SectionLink";
 
 // The header of the dark layout: the theme button where a name would be, the sections and the language on the other
 // side. It scrolls away with the page (decided by Dima on 21.12.2026).
@@ -13,9 +14,9 @@ export function NightHeader() {
       <NightThemeButton />
       <div className="flex items-center gap-7">
         <nav className="hidden gap-7 md:flex">
-          <a href="#night-projects" className={link}>{t("projects")}</a>
-          <a href="#night-about" className={link}>{t("about")}</a>
-          <a href="#night-contact" className={link}>{t("contact")}</a>
+          <SectionLink to="night-projects" className={link}>{t("projects")}</SectionLink>
+          <SectionLink to="night-about" className={link}>{t("about")}</SectionLink>
+          <SectionLink to="night-contact" className={link}>{t("contact")}</SectionLink>
         </nav>
         <NightLanguageMenu />
       </div>

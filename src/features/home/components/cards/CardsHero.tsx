@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { ResumeButton } from "@/components/ResumeButton";
 import { ArrowDown } from "@/components/icons";
 import { resumeAvailable } from "@/lib/resume";
+import { SectionLink } from "@/components/SectionLink";
 
 // The first screen: a white panel that fills the window, with the same gap below it as at its sides. The name sits low on a phone and in the middle on a desktop;
 // "View projects" waits at the bottom.
@@ -15,21 +16,20 @@ export function CardsHero() {
           {t("firstName")} {t("lastName")}
         </h1>
         <div className="flex flex-wrap gap-3">
-          <a
-            href="#cards-contact"
+          <SectionLink to="cards-contact"
             className="flex min-h-14 w-full items-center justify-center rounded-full bg-cards-ink px-7 text-[17px] font-medium text-white transition-opacity hover:opacity-85 md:min-h-[52px] md:w-auto md:text-base"
           >
             {t("contact")}
-          </a>
+          </SectionLink>
           <ResumeButton available={resumeAvailable()} className="hidden min-h-[52px] items-center rounded-full bg-cards px-7 text-base font-medium transition-colors hover:bg-cards/70 md:inline-flex">
             {t("resume")}
           </ResumeButton>
         </div>
       </div>
-      <a href="#cards-projects" className="inline-flex min-h-12 items-center gap-2.5 self-center rounded-full px-5 text-base font-medium">
+      <SectionLink to="cards-projects" className="inline-flex min-h-12 items-center gap-2.5 self-center rounded-full px-5 text-base font-medium">
         {t("viewProjects")}
         <ArrowDown />
-      </a>
+      </SectionLink>
     </section>
   );
 }

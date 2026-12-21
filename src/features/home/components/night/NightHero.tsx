@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { ResumeButton } from "@/components/ResumeButton";
 import { ArrowDown } from "@/components/icons";
 import { resumeAvailable } from "@/lib/resume";
+import { SectionLink } from "@/components/SectionLink";
 
 // The first screen fills the window. On a phone the name sits low, over a full-width "Contact me"; on a desktop it is
 // centred with the resume beside the button. "View projects" waits at the bottom.
@@ -20,21 +21,20 @@ export function NightHero() {
           {t("lastName")}
         </h1>
         <div className="flex flex-wrap gap-3 md:mt-2">
-          <a
-            href="#night-contact"
+          <SectionLink to="night-contact"
             className="flex min-h-14 w-full items-center justify-center rounded-full bg-lime px-7 text-[17px] font-medium text-night transition-colors hover:bg-lime-hi md:min-h-[52px] md:w-auto md:text-base"
           >
             {t("contact")}
-          </a>
+          </SectionLink>
           <ResumeButton available={resumeAvailable()} className="hidden min-h-[52px] items-center px-5 text-base text-night-ink underline-offset-4 hover:underline md:inline-flex">
             {t("resume")}
           </ResumeButton>
         </div>
       </div>
-      <a href="#night-projects" className="inline-flex min-h-12 items-center gap-2.5 self-center rounded-full px-5 text-base font-medium text-night-ink">
+      <SectionLink to="night-projects" className="inline-flex min-h-12 items-center gap-2.5 self-center rounded-full px-5 text-base font-medium text-night-ink">
         {t("viewProjects")}
         <ArrowDown />
-      </a>
+      </SectionLink>
     </section>
   );
 }

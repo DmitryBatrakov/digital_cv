@@ -74,3 +74,8 @@ html {
 /* The screenshot carousels (in a card and full screen) slide the other way in a right-to-left page. */
 :root { --slide-dir: -1; }
 [dir="rtl"] { --slide-dir: 1; }
+
+/* A section that a link moved the focus to (src/lib/sections.ts) is not itself a control: no ring around it. */
+[tabindex="-1"]:focus {
+  outline: none;
+}

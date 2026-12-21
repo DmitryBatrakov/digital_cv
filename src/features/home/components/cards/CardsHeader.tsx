@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Moon } from "@/components/icons";
+import { SectionLink } from "@/components/SectionLink";
 
 // The header of the light layout: the theme button on one side; the sections, the language and "Contact me" on the
 // other (a phone keeps only the language).
@@ -14,13 +15,13 @@ export function CardsHeader() {
       <CardsThemeButton />
       <div className="flex items-center gap-2">
         <nav className="hidden gap-2 md:flex">
-          <a href="#cards-projects" className={pill}>{nav("projects")}</a>
-          <a href="#cards-about" className={pill}>{nav("about")}</a>
+          <SectionLink to="cards-projects" className={pill}>{nav("projects")}</SectionLink>
+          <SectionLink to="cards-about" className={pill}>{nav("about")}</SectionLink>
         </nav>
         <CardsLanguageMenu />
-        <a href="#cards-contact" className="hidden min-h-11 items-center rounded-full bg-cards-ink px-[18px] text-[15px] text-white transition-opacity hover:opacity-85 md:inline-flex">
+        <SectionLink to="cards-contact" className="hidden min-h-11 items-center rounded-full bg-cards-ink px-[18px] text-[15px] text-white transition-opacity hover:opacity-85 md:inline-flex">
           {hero("contact")}
-        </a>
+        </SectionLink>
       </div>
     </header>
   );

@@ -7,6 +7,7 @@ import { withAlpha } from "@/features/projects/lib/colors";
 import { asGroups } from "@/features/projects/lib/groups";
 import { nextProject, type Project } from "@/features/projects/lib/projects";
 import { cardShotKind, pageShotKind, shotList } from "@/features/projects/lib/shots";
+import { BackToSection } from "@/components/BackToSection";
 import { Link } from "@/i18n/navigation";
 
 // A project's page in the dark theme (layout on the canvas, decided by Dima on 22.12.2026): the name with its colour
@@ -29,13 +30,13 @@ export function NightProjectPage({ project }: { project: Project }) {
     <div className="min-h-dvh bg-night font-text text-night-ink">
       <div className="mx-auto max-w-[1200px] px-5 md:px-[clamp(20px,4vw,48px)]">
         <header className="flex items-center justify-between gap-4 py-4 md:py-6">
-          <Link
-            href="/#night-projects"
+          <BackToSection
+            section="projects"
             className="inline-flex min-h-11 items-center gap-2.5 font-label text-[13px] lowercase text-night-muted transition-colors hover:text-night-ink"
           >
             <ArrowBack size={18} />
             {t("back")}
-          </Link>
+          </BackToSection>
           <div className="flex items-center gap-2 md:gap-3">
             <NightThemeButton />
             <NightLanguageMenu />
