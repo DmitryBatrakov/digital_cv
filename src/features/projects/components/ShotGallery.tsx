@@ -45,23 +45,25 @@ type OpenAt = (index: number) => void;
 function ShotRow({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpen: OpenAt }) {
   const t = useTranslations("gallery");
   return (
-    <div className={`flex aspect-[1440/900] items-center justify-center gap-3 px-3 py-2 ${look.frame}`} style={look.frameStyle}>
-      {shots.map((shot, index) => (
-        <button
-          key={shot.label}
-          type="button"
-          aria-label={t("open", { label: shot.label })}
-          onClick={() => onOpen(index)}
-          className="group h-full cursor-zoom-in rounded-[20px]"
-        >
-          <ScreenSlot
-            kind={shot.kind}
-            label={shot.label}
-            className={`h-full duration-(--motion-exit) ease-out group-hover:scale-[1.02] motion-safe:transition-[scale] ${look.slot}`}
-            style={look.slotStyle}
-          />
-        </button>
-      ))}
+    <div className={`p-2 ${look.frame}`} style={look.frameStyle}>
+      <div className="flex aspect-[1440/900] items-center justify-center gap-3">
+        {shots.map((shot, index) => (
+          <button
+            key={shot.label}
+            type="button"
+            aria-label={t("open", { label: shot.label })}
+            onClick={() => onOpen(index)}
+            className="group h-full cursor-zoom-in rounded-[20px]"
+          >
+            <ScreenSlot
+              kind={shot.kind}
+              label={shot.label}
+              className={`h-full duration-(--motion-exit) ease-out group-hover:scale-[1.02] motion-safe:transition-[scale] ${look.slot}`}
+              style={look.slotStyle}
+            />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -73,8 +75,8 @@ function isRtl(): boolean {
 // A horizontal drag longer than this pages the screens; a shorter one is a tap.
 const SWIPE = 50;
 
-// One desktop screen at a time: the track slides by whole screens, paged with the arrows or a sideways swipe; a tap
-// opens the screen full screen. Vertical swipes still scroll the page.
+// One desktop screen at a time, on the same backing as the phone screens: the track slides by whole screens, paged
+// with the arrows or a sideways swipe; a tap opens the screen full screen. Vertical swipes still scroll the page.
 function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpen: OpenAt }) {
   const t = useTranslations("gallery");
   const [current, setCurrent] = useState(0);
@@ -85,37 +87,39 @@ function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; 
   const arrow = "absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75";
 
   return (
-    <div className={`relative overflow-hidden ${look.frame}`} style={look.frameStyle}>
-      <div
-        onPointerDown={(event) => {
-          start.current = event.clientX;
-          swiped.current = false;
-        }}
-        onPointerUp={(event) => {
-          if (start.current === null) return;
-          const moved = event.clientX - start.current;
-          start.current = null;
-          if (Math.abs(moved) < SWIPE) return;
-          swiped.current = true;
-          // Dragging towards the start of the line shows the next screen, in either direction of writing.
-          go(current + ((moved < 0) !== isRtl() ? 1 : -1));
-        }}
-        className="flex touch-pan-y duration-(--motion-slide) ease-out motion-safe:transition-transform"
-        style={{ transform: `translateX(calc(${current * 100}% * var(--slide-dir, -1)))` }}
-      >
-        {shots.map((shot, index) => (
-          <button
-            key={shot.label}
-            type="button"
-            aria-label={t("open", { label: shot.label })}
-            aria-hidden={index !== current}
-            tabIndex={index === current ? 0 : -1}
-            onClick={() => !swiped.current && onOpen(index)}
-            className="w-full shrink-0 cursor-zoom-in"
-          >
-            <ScreenSlot kind={shot.kind} label={shot.label} className={`w-full select-none ${look.slot}`} style={look.slotStyle} />
-          </button>
-        ))}
+    <div className={`relative p-2 ${look.frame}`} style={look.frameStyle}>
+      <div className="overflow-hidden rounded-xl">
+        <div
+          onPointerDown={(event) => {
+            start.current = event.clientX;
+            swiped.current = false;
+          }}
+          onPointerUp={(event) => {
+            if (start.current === null) return;
+            const moved = event.clientX - start.current;
+            start.current = null;
+            if (Math.abs(moved) < SWIPE) return;
+            swiped.current = true;
+            // Dragging towards the start of the line shows the next screen, in either direction of writing.
+            go(current + ((moved < 0) !== isRtl() ? 1 : -1));
+          }}
+          className="flex touch-pan-y duration-(--motion-slide) ease-out motion-safe:transition-transform"
+          style={{ transform: `translateX(calc(${current * 100}% * var(--slide-dir, -1)))` }}
+        >
+          {shots.map((shot, index) => (
+            <button
+              key={shot.label}
+              type="button"
+              aria-label={t("open", { label: shot.label })}
+              aria-hidden={index !== current}
+              tabIndex={index === current ? 0 : -1}
+              onClick={() => !swiped.current && onOpen(index)}
+              className="w-full shrink-0 cursor-zoom-in"
+            >
+              <ScreenSlot kind={shot.kind} label={shot.label} className={`w-full select-none ${look.slot}`} style={look.slotStyle} />
+            </button>
+          ))}
+        </div>
       </div>
       {shots.length > 1 && (
         <>
@@ -125,7 +129,7 @@ function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; 
           <button type="button" aria-label={t("next")} onClick={() => go(current + 1)} className={`${arrow} end-3`}>
             <ArrowForward size={18} />
           </button>
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
+          <div aria-hidden="true" className="absolute bottom-4 start-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/45 px-2 py-1.5 backdrop-blur-sm rtl:translate-x-1/2">
             {shots.map((shot, index) => (
               <span key={shot.label} className={`size-1.5 rounded-full transition-colors ${index === current ? "bg-white" : "bg-white/40"}`} />
             ))}

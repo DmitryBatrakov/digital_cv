@@ -47,7 +47,7 @@ function NightProjectCard({ project, wide, open, onToggle }: CardProps) {
       look={
         kind === "phone"
           ? { frame: "rounded-2xl bg-night-slot", slot: "rounded-[18px] bg-night-shot font-label text-[11px] text-night-muted" }
-          : { frame: "rounded-2xl bg-night-slot", slot: "bg-night-slot font-label text-night-muted" }
+          : { frame: "rounded-2xl bg-night-slot", slot: "bg-night-shot font-label text-night-muted" }
       }
     />
   );

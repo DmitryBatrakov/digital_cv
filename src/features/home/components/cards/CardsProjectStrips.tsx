@@ -69,7 +69,7 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
           look={
             kind === "phone"
               ? { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "rounded-[22px] bg-white", slotStyle: { color: ink } }
-              : { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "", slotStyle: { color: ink } }
+              : { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "bg-white", slotStyle: { color: ink } }
           }
         />
       </div>
