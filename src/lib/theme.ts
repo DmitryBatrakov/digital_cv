@@ -13,19 +13,36 @@ export function isTheme(value: unknown): value is Theme {
 // Runs in <head> before anything is drawn. Kept tiny and self-contained: it is written into every page as is.
 export const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t}catch(e){d.dataset.theme="light"}})();`;
 
-// The sections both layouts share, from the bottom of the page up; their ids are "<layout>-<section>". The home page
-// has the first three, a project's page the rest.
-const SECTIONS = ["contact", "about", "projects", "next", "stack", "features", "story", "shots"] as const;
+// The sections both layouts share; their ids are "<layout>-<section>". The home page has the first three, a project's
+// page the rest. Above the first of them is the first screen.
+const SECTIONS = ["projects", "about", "contact", "shots", "story", "features", "stack", "next"] as const;
 const LAYOUT: Record<Theme, string> = { light: "cards", dark: "night" };
 
-// Swaps the theme and keeps the visitor where they were: the section they are reading in one layout is brought into
-// view in the other (decided by Dima on 21.12.2026). Above the projects — on the first screen — the page starts over.
+// Where the reader is in a layout: in which stretch of the page the top of the window is — the first screen or one of
+// the sections, each running to the start of the next — and how far through it (0 to 1).
+type Place = { index: number; progress: number };
+
+function stretchesOf(layout: string): number[] {
+  const starts = SECTIONS.map((section) => document.getElementById(`${layout}-${section}`))
+    .filter((element): element is HTMLElement => element !== null)
+    .map((element) => element.getBoundingClientRect().top + window.scrollY)
+    .sort((a, b) => a - b);
+  return [0, ...starts, document.documentElement.scrollHeight];
+}
+
+function placeIn(stretches: number[]): Place {
+  const y = window.scrollY;
+  let index = 0;
+  while (index < stretches.length - 2 && stretches[index + 1] <= y + 1) index += 1;
+  const length = stretches[index + 1] - stretches[index];
+  return { index, progress: length > 0 ? Math.min(1, Math.max(0, (y - stretches[index]) / length)) : 0 };
+}
+
+// Swaps the theme and keeps the visitor where they were (decided by Dima on 21.12.2026): the same stretch of the page,
+// as far through it, in the other layout — the first screen stays the first screen, a section stays that section.
 export function setTheme(theme: Theme): void {
   const from = LAYOUT[theme === "dark" ? "light" : "dark"];
-  const reading = SECTIONS.find((section) => {
-    const element = document.getElementById(`${from}-${section}`);
-    return element !== null && element.getBoundingClientRect().top <= window.innerHeight / 2;
-  });
+  const place = placeIn(stretchesOf(from));
 
   document.documentElement.dataset.theme = theme;
   try {
@@ -34,7 +51,8 @@ export function setTheme(theme: Theme): void {
     // Private mode without storage: the theme holds until the page is left.
   }
 
-  const target = reading ? document.getElementById(`${LAYOUT[theme]}-${reading}`) : null;
-  if (target) target.scrollIntoView({ block: "start" });
-  else window.scrollTo({ top: 0 });
+  const stretches = stretchesOf(LAYOUT[theme]);
+  const index = Math.min(place.index, stretches.length - 2);
+  const top = stretches[index] + place.progress * (stretches[index + 1] - stretches[index]);
+  window.scrollTo({ top: Math.round(top) });
 }
