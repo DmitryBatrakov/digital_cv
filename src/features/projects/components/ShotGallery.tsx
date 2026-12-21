@@ -24,33 +24,23 @@ type Props = {
   look: ShotLook;
 };
 
-// Where the full-screen view grows from: the centre of the picture that was tapped.
-type Origin = { x: number; y: number };
-
-function originOf(element: Element): Origin {
-  const rect = element.getBoundingClientRect();
-  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-}
-
 // A project's screenshots in a card, and the full-screen view they open into (decided by Dima on 21.12.2026).
 export function ShotGallery({ name, shots, layout, look }: Props) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const [origin, setOrigin] = useState<Origin | null>(null);
-  const onOpen = (at: number, from: Element) => {
+  const onOpen = (at: number) => {
     setIndex(at);
-    setOrigin(originOf(from));
     setOpen(true);
   };
   return (
     <>
       {layout === "row" ? <ShotRow shots={shots} look={look} onOpen={onOpen} /> : <ShotCarousel shots={shots} look={look} onOpen={onOpen} />}
-      <Lightbox name={name} shots={shots} open={open} index={index} origin={origin} onIndex={setIndex} onClose={() => setOpen(false)} />
+      <Lightbox name={name} shots={shots} open={open} index={index} onIndex={setIndex} onClose={() => setOpen(false)} />
     </>
   );
 }
 
-type OpenAt = (index: number, from: Element) => void;
+type OpenAt = (index: number) => void;
 
 function ShotRow({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpen: OpenAt }) {
   const t = useTranslations("gallery");
@@ -61,7 +51,7 @@ function ShotRow({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpe
           key={shot.label}
           type="button"
           aria-label={t("open", { label: shot.label })}
-          onClick={(event) => onOpen(index, event.currentTarget)}
+          onClick={() => onOpen(index)}
           className="group h-full cursor-zoom-in rounded-[20px]"
         >
           <ScreenSlot
@@ -120,7 +110,7 @@ function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; 
             aria-label={t("open", { label: shot.label })}
             aria-hidden={index !== current}
             tabIndex={index === current ? 0 : -1}
-            onClick={(event) => !swiped.current && onOpen(index, event.currentTarget)}
+            onClick={() => !swiped.current && onOpen(index)}
             className="w-full shrink-0 cursor-zoom-in"
           >
             <ScreenSlot kind={shot.kind} label={shot.label} className={`w-full select-none ${look.slot}`} style={look.slotStyle} />
@@ -151,7 +141,6 @@ type LightboxProps = {
   shots: Shot[];
   open: boolean;
   index: number;
-  origin: Origin | null;
   onIndex: (index: number) => void;
   onClose: () => void;
 };
@@ -159,9 +148,9 @@ type LightboxProps = {
 // The full-screen view: one screen at a time over a dark ground, paged with the arrows (on screen and on the
 // keyboard) or a swipe, closed with the cross, Escape or a tap beside the picture. A native <dialog>, so focus stays
 // inside while it is open and comes back to the picture it was opened from.
-// Motion (globals.css, .lightbox): the view grows out of the tapped picture and shrinks back into it, quicker on the
-// way out; the next screen comes in from the side it is paged from.
-function Lightbox({ name, shots, open, index, origin, onIndex, onClose }: LightboxProps) {
+// Motion (globals.css, .lightbox): the view slides up from the bottom over a fading dark ground and back down,
+// quicker on the way out; the next screen comes in from the side it is paged from.
+function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps) {
   const t = useTranslations("gallery");
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<number | null>(null);
@@ -194,13 +183,11 @@ function Lightbox({ name, shots, open, index, origin, onIndex, onClose }: Lightb
   };
   const shot = shots[index];
   const control = "inline-flex size-12 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,scale] duration-(--motion-press) ease-out hover:bg-white/20 active:scale-[0.94]";
-  const style = { "--from-x": `${origin?.x ?? 0}px`, "--from-y": `${origin?.y ?? 0}px` } as React.CSSProperties;
 
   return (
     <dialog
       ref={dialog}
       aria-label={t("dialog", { name })}
-      style={origin ? style : undefined}
       onCancel={finish}
       onClose={finish}
       onKeyDown={(event) => {
@@ -219,7 +206,7 @@ function Lightbox({ name, shots, open, index, origin, onIndex, onClose }: Lightb
         start.current = null;
         if (Math.abs(moved) > SWIPE) step(forward(moved < 0));
       }}
-      className="lightbox m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white"
+      className="lightbox m-0 h-dvh max-h-none w-screen max-w-none p-0 text-white"
     >
       <div className="lightbox-stage flex h-full flex-col items-center justify-center gap-4 p-4 md:p-8" onClick={(event) => event.target === event.currentTarget && close()}>
         <div className="flex w-full items-center justify-between">

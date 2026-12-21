@@ -37,6 +37,8 @@
   --motion-enter: 320ms;
   --motion-exit: 200ms;
   --motion-slide: 300ms;
+  --motion-sheet: 420ms;
+  --motion-sheet-exit: 280ms;
 }
 
 /* A theme is a whole layout (src/lib/theme.ts): the page holds both and shows the one of the theme on <html>.
@@ -64,49 +66,38 @@ html {
 :root { --slide-dir: -1; }
 [dir="rtl"] { --slide-dir: 1; }
 
-/* The full-screen screenshot view (ShotGallery). The dark ground fades in while the view grows out of the picture
-   that was tapped (--from-x, --from-y) and goes back into it, quicker on the way out. @starting-style gives the
-   opening its first frame; display and overlay are kept through the closing so it can play. */
+/* The full-screen screenshot view (ShotGallery) slides up from the bottom of the screen over a dark ground that fades
+   in with it, and slides back down — quicker — when closed. The ground is the dialog's own background, not
+   ::backdrop, which some browsers do not animate. @starting-style gives the opening its first frame; display and
+   overlay are kept through the closing so it can play. */
 .lightbox {
-  opacity: 0;
+  background-color: rgb(11 12 14 / 0);
   transition:
-    opacity var(--motion-exit) var(--ease-out),
-    display var(--motion-exit) allow-discrete,
-    overlay var(--motion-exit) allow-discrete;
+    background-color var(--motion-sheet-exit) var(--ease-out),
+    display var(--motion-sheet-exit) allow-discrete,
+    overlay var(--motion-sheet-exit) allow-discrete;
 }
 .lightbox[open] {
-  opacity: 1;
-  transition-duration: var(--motion-enter);
+  background-color: rgb(11 12 14 / 0.94);
+  transition-duration: var(--motion-sheet);
 }
 .lightbox::backdrop {
-  background: rgb(11 12 14 / 0);
-  transition:
-    background-color var(--motion-exit) var(--ease-out),
-    display var(--motion-exit) allow-discrete,
-    overlay var(--motion-exit) allow-discrete;
-}
-.lightbox[open]::backdrop {
-  background: rgb(11 12 14 / 0.94);
-  transition-duration: var(--motion-enter);
+  background: transparent;
 }
 .lightbox-stage {
-  transform-origin: var(--from-x, 50%) var(--from-y, 50%);
-  transform: scale(0.6);
-  transition: transform var(--motion-exit) var(--ease-out);
+  transform: translateY(100%);
+  transition: transform var(--motion-sheet-exit) var(--ease-out);
 }
 .lightbox[open] .lightbox-stage {
   transform: none;
-  transition-duration: var(--motion-enter);
+  transition-duration: var(--motion-sheet);
 }
 @starting-style {
   .lightbox[open] {
-    opacity: 0;
-  }
-  .lightbox[open]::backdrop {
-    background: rgb(11 12 14 / 0);
+    background-color: rgb(11 12 14 / 0);
   }
   .lightbox[open] .lightbox-stage {
-    transform: scale(0.6);
+    transform: translateY(100%);
   }
 }
 
@@ -129,15 +120,21 @@ html {
   --shot-from: -56px;
 }
 
-/* Less motion: the view and the screens only fade, nothing grows or slides. */
+/* Less motion: the view fades in and out instead of sliding, the screens change with a fade. */
 @media (prefers-reduced-motion: reduce) {
-  .lightbox-stage,
+  .lightbox-stage {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--motion-sheet-exit) var(--ease-out);
+  }
   .lightbox[open] .lightbox-stage {
     transform: none;
+    opacity: 1;
   }
   @starting-style {
     .lightbox[open] .lightbox-stage {
       transform: none;
+      opacity: 0;
     }
   }
   .lightbox-next,
