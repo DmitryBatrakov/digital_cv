@@ -19,6 +19,30 @@
   --color-night-muted: #9a9da3;
   --color-lime: #c8f169;
   --color-lime-hi: #e2fba8;
+
+  /* Cards, the light theme. Each project has its own pastel (src/features/projects/lib/projects.ts). */
+  --color-cards: #eceef1;
+  --color-cards-ink: #16181d;
+  --color-cards-text: #3d4250;
+  --color-cards-muted: #555b66;
+  --color-cards-edge: #4a4f5a;
+}
+
+/* A theme is a whole layout (src/lib/theme.ts): the page holds both and shows the one of the theme on <html>.
+   Without a theme set — no script ran — the light one shows. */
+html:not([data-theme="dark"]) .theme-dark,
+html[data-theme="dark"] .theme-light {
+  display: none;
+}
+
+html {
+  background: var(--color-cards);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  background: var(--color-night);
+  color-scheme: dark;
 }
 
 html {

@@ -1,10 +1,19 @@
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
+import { CardsHome } from "@/features/home/components/cards/CardsHome";
 import { NightHome } from "@/features/home/components/night/NightHome";
 
-// The home page. For now only the dark layout; the light one joins it in the next step, and the theme decides which
-// of the two is shown (src/lib/theme.ts).
+// The home page holds both layouts; the theme on <html> shows one of them (src/lib/theme.ts, src/app/globals.css).
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale(use(params).locale);
-  return <NightHome />;
+  return (
+    <>
+      <div className="theme-light">
+        <CardsHome />
+      </div>
+      <div className="theme-dark">
+        <NightHome />
+      </div>
+    </>
+  );
 }
