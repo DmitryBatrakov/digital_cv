@@ -20,6 +20,9 @@ export type Project = {
   // Which kinds already have real screenshots, at public/shots/<id>/<kind>-<n>.png (taken from the product on demo
   // data); the rest show placeholders.
   pictures: { desktop: boolean; phone: boolean };
+  // The screens a phone shows, in order, when they are not simply the phone screens: a product with pages not built
+  // for a phone shows those as its desktop screens among the phone ones.
+  phoneGallery?: readonly { kind: "phone" | "desktop"; n: number }[];
   // The product's logo (its app icon), at public/logos/<id>.svg once it is there; a placeholder until then.
   logo: boolean;
   stack: readonly string[];
@@ -99,8 +102,14 @@ export const PROJECTS: readonly Project[] = [
     status: "inDevelopment",
     mobileOnly: false,
     hasMobile: true,
-    shots: { desktop: 12, phone: 6 },
+    shots: { desktop: 12, phone: 9 },
     pictures: { desktop: true, phone: true },
+    // The specialist's calendar has no phone layout yet: its month, week and day come as desktop screens.
+    phoneGallery: [
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ kind: "phone" as const, n })),
+      ...[8, 9, 10].map((n) => ({ kind: "desktop" as const, n })),
+      ...[8, 9].map((n) => ({ kind: "phone" as const, n })),
+    ],
     logo: true,
     stack: ["Next.js", "TypeScript", "TanStack Query", "Jotai", "Firebase", "Upstash Redis", "Cloudflare R2", "Cloudflare Turnstile", "Resend", "Vercel"],
     accent: "#F086AA",

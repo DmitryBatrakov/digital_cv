@@ -5,7 +5,7 @@ import { CardsStatus } from "@/features/home/components/cards/CardsStatus";
 import { ShotGallery } from "@/features/projects/components/ShotGallery";
 import { asGroups } from "@/features/projects/lib/groups";
 import { nextProject, type Project } from "@/features/projects/lib/projects";
-import { cardShotKind, pageShotKind, shotList } from "@/features/projects/lib/shots";
+import { cardShotKind, phoneShotList, shotList } from "@/features/projects/lib/shots";
 import { BackToSection } from "@/components/BackToSection";
 import { Link } from "@/i18n/navigation";
 
@@ -20,7 +20,6 @@ export function CardsProjectPage({ project }: { project: Project }) {
   const { tint, ink, dot } = project.light;
   const label = (n: number) => t("screen", { name: project.name, n });
   const desktopKind = cardShotKind(project);
-  const phoneKind = pageShotKind(project);
   const card = "flex scroll-mt-4 flex-col gap-3 rounded-[26px] bg-white p-6 md:gap-4 md:rounded-[32px] md:p-10";
   const cardTitle = "text-[22px] font-bold tracking-[-0.02em] md:text-[28px]";
 
@@ -64,7 +63,7 @@ export function CardsProjectPage({ project }: { project: Project }) {
             <div className="md:hidden">
               <ShotGallery
                 name={project.name}
-                shots={shotList(project, phoneKind, label)}
+                shots={phoneShotList(project, label)}
                 layout="rail"
                 look={{ frame: "-mx-4 scroll-px-4 px-4 py-px", slot: "rounded-3xl text-[13px] ring-1 ring-cards-ink/10", slotStyle: { background: tint, color: ink } }}
               />

@@ -27,6 +27,17 @@ export function shotList(project: Project, kind: ShotKind, label: (n: number) =>
   }));
 }
 
+// The screens a project's page shows on a phone, numbered in the order shown: its own mix when it has one, the
+// screens of its page kind otherwise.
+export function phoneShotList(project: Project, label: (n: number) => string): { kind: ShotKind; label: string; src?: string }[] {
+  if (!project.phoneGallery) return shotList(project, pageShotKind(project), label);
+  return project.phoneGallery.map(({ kind, n }, index) => ({
+    kind,
+    label: label(index + 1),
+    ...(project.pictures[kind] ? { src: shotSrc(project, kind, n) } : {}),
+  }));
+}
+
 export function shotSrc(project: Project, kind: ShotKind, n: number): string {
   return `/shots/${project.id}/${kind}-${n}.png`;
 }

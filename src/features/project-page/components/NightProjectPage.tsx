@@ -6,7 +6,7 @@ import { ShotGallery } from "@/features/projects/components/ShotGallery";
 import { withAlpha } from "@/features/projects/lib/colors";
 import { asGroups } from "@/features/projects/lib/groups";
 import { nextProject, type Project } from "@/features/projects/lib/projects";
-import { cardShotKind, pageShotKind, shotList } from "@/features/projects/lib/shots";
+import { cardShotKind, phoneShotList, shotList } from "@/features/projects/lib/shots";
 import { BackToSection } from "@/components/BackToSection";
 import { Link } from "@/i18n/navigation";
 
@@ -26,7 +26,6 @@ export function NightProjectPage({ project }: { project: Project }) {
   const next = nextProject(project.id);
   const label = (n: number) => t("screen", { name: project.name, n });
   const desktopKind = cardShotKind(project);
-  const phoneKind = pageShotKind(project);
   const row = "flex flex-col gap-3.5 md:grid md:grid-cols-[240px_minmax(0,1fr)] md:gap-10 md:border-t md:border-night-line md:py-10";
   const rowLabel = "font-label text-[13px] lowercase text-lime md:text-base";
   const nextArrow = "shrink-0 items-center justify-center rounded-full bg-lime text-night transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-1 rtl:group-hover:-translate-x-1";
@@ -84,7 +83,7 @@ export function NightProjectPage({ project }: { project: Project }) {
             <div className="md:hidden">
               <ShotGallery
                 name={project.name}
-                shots={shotList(project, phoneKind, label)}
+                shots={phoneShotList(project, label)}
                 layout="rail"
                 look={{ frame: "-mx-5 scroll-px-5 px-5", slot: "rounded-[22px] border border-night-line bg-night-slot font-label text-xs text-night-muted" }}
               />
