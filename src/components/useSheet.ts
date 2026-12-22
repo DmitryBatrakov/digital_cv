@@ -54,9 +54,11 @@ export function useSheet(open: boolean, onClosed: () => void) {
   return { dialog, stage, close };
 }
 
-// The dialog's own look: the whole screen, the dark ground, nothing scrolls behind or inside it.
+// The dialog's own look: the whole screen, the dark ground, nothing scrolls behind or inside it. Clipped, not hidden:
+// a hidden overflow can still be scrolled by the browser, and Safari did so on opening, to show the focused button while
+// the sheet was below the screen, which threw the sheet up by half a screen and back.
 export const SHEET_DIALOG =
-  "m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden overscroll-contain bg-[rgb(11_12_14/0.94)] p-0 text-white backdrop:bg-transparent";
+  "m-0 h-dvh max-h-none w-screen max-w-none overflow-clip overscroll-contain bg-[rgb(11_12_14/0.94)] p-0 text-white backdrop:bg-transparent";
 
 // A round button on the dark ground (close, arrows). Its display is left to the caller.
 export const SHEET_CONTROL =
