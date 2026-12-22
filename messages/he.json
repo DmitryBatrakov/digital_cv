@@ -36,6 +36,7 @@
   },
   "status": {
     "inDevelopment": "בפיתוח",
+    "privateBeta": "בטא סגורה",
     "internalTool": "כלי פנימי"
   },
   "gallery": {

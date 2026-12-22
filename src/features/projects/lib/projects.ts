@@ -3,7 +3,7 @@
 // Statuses: a project with a public site shows the link, the rest show a status instead (decided by Dima on 21.12.2026).
 
 export type ProjectId = "pinyup" | "galley" | "banka" | "kineo" | "lumi";
-export type ProjectStatus = "inDevelopment" | "internalTool";
+export type ProjectStatus = "inDevelopment" | "privateBeta" | "internalTool";
 
 export type Project = {
   id: ProjectId;
@@ -84,7 +84,7 @@ export const PROJECTS: readonly Project[] = [
     id: "kineo",
     name: "Kineo",
     site: null,
-    status: "inDevelopment",
+    status: "privateBeta",
     mobileOnly: false,
     hasMobile: true,
     shots: { desktop: 8, phone: 8 },

@@ -36,6 +36,7 @@
   },
   "status": {
     "inDevelopment": "В разработке",
+    "privateBeta": "Закрытая бета",
     "internalTool": "Внутренний инструмент"
   },
   "gallery": {

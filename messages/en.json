@@ -36,6 +36,7 @@
   },
   "status": {
     "inDevelopment": "In development",
+    "privateBeta": "Private beta",
     "internalTool": "Internal tool"
   },
   "gallery": {
