@@ -81,6 +81,7 @@
             "Push notifications",
             "Profile photo moderation",
             "Location stays on the phone",
+            "Installs on the phone like an app (PWA)",
             "Multilingual interface"
           ]
         }
@@ -98,7 +99,7 @@
             "Slides on brand templates",
             "Scheduled publishing",
             "Post analytics",
-            "Generation cost control"
+            "Autonomous mode: plans and publishes on its own"
           ]
         }
       ]
@@ -115,6 +116,7 @@
             "Spending analytics",
             "Budgets in different currencies",
             "Sign-in with an email code or a passkey",
+            "Installs on the phone like an app (PWA)",
             "Multilingual interface"
           ]
         }
@@ -166,7 +168,7 @@
         {
           "title": "For specialists",
           "items": [
-            "Application form with diploma upload",
+            "Specialists are vetted: education and experience checked",
             "Catalog profile",
             "Schedule editor",
             "Dashboard",

@@ -142,20 +142,22 @@ html {
 .reveal-in[data-reveal="type"] {
   animation: type-in calc(var(--chars) * 40ms) steps(var(--chars), end) var(--reveal-delay, 0ms) both;
 }
+/* The clip reaches past the element's box: a line set tight (leading-none) has descenders below it, and Safari can make
+   the box of a wide display face narrower than its letters, so a clip on the box itself cut the last of them. */
 @keyframes type-in {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-0.3em 100% -0.3em -0.3em);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-0.3em -1em -0.3em -0.3em);
   }
 }
 @keyframes type-in-rtl {
   from {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(-0.3em -0.3em -0.3em 100%);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-0.3em -0.3em -0.3em -1em);
   }
 }
 [dir="rtl"] .reveal-in[data-reveal="type"],
