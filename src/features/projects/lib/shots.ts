@@ -17,7 +17,16 @@ export function shotNumbers(project: Project, kind: ShotKind): number[] {
   return Array.from({ length: project.shots[kind] }, (_, i) => i + 1);
 }
 
-// The screens of a kind as the gallery takes them, each named by `label` from its number.
-export function shotList(project: Project, kind: ShotKind, label: (n: number) => string): { kind: ShotKind; label: string }[] {
-  return shotNumbers(project, kind).map((n) => ({ kind, label: label(n) }));
+// The screens of a kind as the gallery takes them, each named by `label` from its number, with the picture's address
+// once the project has real screenshots of that kind.
+export function shotList(project: Project, kind: ShotKind, label: (n: number) => string): { kind: ShotKind; label: string; src?: string }[] {
+  return shotNumbers(project, kind).map((n) => ({
+    kind,
+    label: label(n),
+    ...(project.pictures[kind] ? { src: shotSrc(project, kind, n) } : {}),
+  }));
+}
+
+export function shotSrc(project: Project, kind: ShotKind, n: number): string {
+  return `/shots/${project.id}/${kind}-${n}.png`;
 }

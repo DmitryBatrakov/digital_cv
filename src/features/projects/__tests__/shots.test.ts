@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROJECTS, projectById } from "../lib/projects";
-import { cardShotKind, pageShotKind, shotList, shotNumbers } from "../lib/shots";
+import { cardShotKind, pageShotKind, shotList, shotNumbers, type ShotKind } from "../lib/shots";
 
 describe("project screenshots", () => {
   it("a mobile-only product shows phone screens on the desktop card, the others desktop screens", () => {
@@ -30,5 +32,22 @@ describe("project screenshots", () => {
       { kind: "desktop", label: "Lumi 2" },
       { kind: "desktop", label: "Lumi 3" },
     ]);
+  });
+
+  it("gives a picture's address only to a kind that has real screenshots", () => {
+    expect(shotList(projectById("banka")!, "phone", (n) => `${n}`)[0]).toEqual({ kind: "phone", label: "1", src: "/shots/banka/phone-1.png" });
+    expect(shotList(projectById("lumi")!, "desktop", (n) => `${n}`)[0]).toEqual({ kind: "desktop", label: "1" });
+  });
+
+  it("has every screenshot file a project says it has", () => {
+    for (const project of PROJECTS) {
+      for (const kind of ["phone", "desktop"] as ShotKind[]) {
+        if (!project.pictures[kind]) continue;
+        for (const n of shotNumbers(project, kind)) {
+          const file = join(process.cwd(), "public", "shots", project.id, `${kind}-${n}.png`);
+          expect(existsSync(file), file).toBe(true);
+        }
+      }
+    }
   });
 });
