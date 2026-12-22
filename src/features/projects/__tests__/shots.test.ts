@@ -27,16 +27,16 @@ describe("project screenshots", () => {
   });
 
   it("lists the screens of a kind with their names", () => {
-    expect(shotList(projectById("lumi")!, "desktop", (n) => `Lumi ${n}`)).toEqual([
-      { kind: "desktop", label: "Lumi 1" },
-      { kind: "desktop", label: "Lumi 2" },
-      { kind: "desktop", label: "Lumi 3" },
+    expect(shotList(projectById("galley")!, "desktop", (n) => `Galley ${n}`)).toEqual([
+      { kind: "desktop", label: "Galley 1" },
+      { kind: "desktop", label: "Galley 2" },
+      { kind: "desktop", label: "Galley 3" },
     ]);
   });
 
   it("gives a picture's address only to a kind that has real screenshots", () => {
     expect(shotList(projectById("banka")!, "phone", (n) => `${n}`)[0]).toEqual({ kind: "phone", label: "1", src: "/shots/banka/phone-1.png" });
-    expect(shotList(projectById("lumi")!, "desktop", (n) => `${n}`)[0]).toEqual({ kind: "desktop", label: "1" });
+    expect(shotList(projectById("galley")!, "desktop", (n) => `${n}`)[0]).toEqual({ kind: "desktop", label: "1" });
   });
 
   it("has every screenshot file a project says it has", () => {
