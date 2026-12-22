@@ -10,7 +10,9 @@ import { visualOrder } from "@/lib/og";
 // reader's theme, so it is the dark one: it stands out in a feed (decided by Dima on 22.12.2026). next/og reads TTF,
 // so the site's fonts are kept as TTF in assets/fonts (Latin and Cyrillic in one file each, as Satori takes one file per
 // family and weight); Rubik draws the Hebrew, which the others have no letters for.
-const SIZE = { width: 1200, height: 630 };
+// Twice the usual 1200×630, so the picture stays sharp on a Retina screen or opened full size; networks scale it down.
+const X = 2;
+const SIZE = { width: 1200 * X, height: 630 * X };
 const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
 const FONTS = Promise.all(
   [
@@ -38,16 +40,16 @@ export default async function Image({ params }: Props) {
   const line = (text: string) => visualOrder(text, rtl);
   const side = rtl ? "flex-end" : "flex-start";
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: NIGHT, color: INK, padding: "72px 80px" }}>
-      <div style={{ display: "flex", justifyContent: rtl ? "flex-start" : "flex-end", fontFamily: "JetBrains Mono", fontSize: 24, color: MUTED }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: NIGHT, color: INK, padding: `${72 * X}px ${80 * X}px` }}>
+      <div style={{ display: "flex", justifyContent: rtl ? "flex-start" : "flex-end", fontFamily: "JetBrains Mono", fontSize: 24 * X, color: MUTED }}>
         dmitrybatrakov.dev
       </div>
       <div style={{ display: "flex", flexDirection: "column", alignItems: side }}>
-        <div style={{ display: "flex", flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 16, marginBottom: 30, fontFamily: "JetBrains Mono, Rubik", fontSize: 30, color: LIME }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: LIME }} />
+        <div style={{ display: "flex", flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 16 * X, marginBottom: 30 * X, fontFamily: "JetBrains Mono, Rubik", fontSize: 30 * X, color: LIME }}>
+          <div style={{ width: 14 * X, height: 14 * X, borderRadius: 7 * X, background: LIME }} />
           {line(t("role"))}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: side, fontFamily: "Unbounded, Rubik", fontWeight: 600, fontSize: 112, lineHeight: 1.02, letterSpacing: "-0.02em" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: side, fontFamily: "Unbounded, Rubik", fontWeight: 600, fontSize: 112 * X, lineHeight: 1.02, letterSpacing: "-0.02em" }}>
           <span>{line(t("firstName"))}</span>
           <span>{line(t("lastName"))}</span>
         </div>
