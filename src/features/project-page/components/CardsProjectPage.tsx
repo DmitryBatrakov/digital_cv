@@ -57,7 +57,7 @@ export function CardsProjectPage({ project }: { project: Project }) {
                 look={
                   desktopKind === "phone"
                     ? { frame: "rounded-[32px]", frameStyle: { background: tint }, slot: "rounded-[22px] bg-white", slotStyle: { color: ink } }
-                    : { frame: "rounded-[32px]", frameStyle: { background: tint }, slot: "bg-white", slotStyle: { color: ink } }
+                    : { frame: "rounded-[40px]", frameStyle: { background: tint }, clip: "rounded-[32px]", slot: "bg-white", slotStyle: { color: ink } }
                 }
               />
             </div>

@@ -11,6 +11,8 @@ export type Shot = { kind: "phone" | "desktop"; label: string };
 // How the screenshots sit in a card, by theme: the frame around them, the placeholder itself and the round buttons.
 export type ShotLook = {
   frame: string;
+  // The corners of the desktop screen inside the frame (the carousel); 12px unless set.
+  clip?: string;
   frameStyle?: React.CSSProperties;
   slot: string;
   slotStyle?: React.CSSProperties;
@@ -113,7 +115,7 @@ function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; 
 
   return (
     <div className={`relative p-2 ${look.frame}`} style={look.frameStyle}>
-      <div className="overflow-hidden rounded-xl">
+      <div className={`overflow-hidden ${look.clip ?? "rounded-xl"}`}>
         <div
           onPointerDown={(event) => {
             start.current = event.clientX;
