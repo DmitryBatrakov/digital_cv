@@ -4,7 +4,6 @@ import { nightFrameOf, withAlpha } from "@/features/projects/lib/colors";
 import { PROJECTS } from "@/features/projects/lib/projects";
 import { Link } from "@/i18n/navigation";
 import { NightProjectGrid } from "./NightProjectGrid";
-import { NightStatus } from "./NightStatus";
 
 // The projects. On a phone, a row of cards to swipe through: logo, name, one line, and "Learn more" leading to the
 // project's page. On a desktop, a grid of cards with the screens, leading to the same pages (NightProjectGrid).
@@ -32,13 +31,10 @@ export function NightProjects() {
                 <span aria-hidden="true">{item.name}</span>
               </div>
             </div>
-            <div className="flex flex-col items-start gap-2">
-              <span className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: item.accent }} />
-                <h3 className="font-display text-2xl font-semibold">{item.name}</h3>
-              </span>
-              <NightStatus project={item} size="small" withSite={false} />
-            </div>
+            <span className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: item.accent }} />
+              <h3 className="font-display text-2xl font-semibold">{item.name}</h3>
+            </span>
             <p className="min-h-[67px] text-base leading-[1.4] text-night-soft">{project(`${item.id}.tagline`)}</p>
             <Link
               href={`/projects/${item.id}`}

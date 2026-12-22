@@ -4,7 +4,6 @@ import { PROJECTS, type Project } from "@/features/projects/lib/projects";
 import { ShotGallery } from "@/features/projects/components/ShotGallery";
 import { cardShotKind, shotList } from "@/features/projects/lib/shots";
 import { Link } from "@/i18n/navigation";
-import { NightStatus } from "./NightStatus";
 import { TiltCard } from "@/components/motion/TiltCard";
 
 // The projects on a desktop: the first one wide, the rest two to a row, cards of a row equally tall with the button at
@@ -41,16 +40,13 @@ function NightProjectCard({ project, wide }: { project: Project; wide: boolean }
   const tagline = <p className={wide ? "text-xl leading-[1.4]" : "text-lg leading-[1.4]"}>{text("tagline")}</p>;
   const about = <p className={`leading-[1.55] text-night-soft ${wide ? "text-base" : "text-[15px]"}`}>{text("about")}</p>;
   const foot = (
-    <div className="flex flex-wrap items-center justify-between gap-3 self-start">
-      <Link
-        href={`/projects/${project.id}`}
-        className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-night-edge px-[18px] text-[15px] font-medium text-night-ink transition-[border-color,scale] duration-(--motion-press) ease-out hover:border-lime active:scale-[0.97]"
-      >
-        {t("more")}
-        <ArrowForward size={16} className="transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-      </Link>
-      <NightStatus project={project} withSite={false} />
-    </div>
+    <Link
+      href={`/projects/${project.id}`}
+      className="group inline-flex min-h-11 self-start justify-self-start items-center gap-2 rounded-full border border-night-edge px-[18px] text-[15px] font-medium text-night-ink transition-[border-color,scale] duration-(--motion-press) ease-out hover:border-lime active:scale-[0.97]"
+    >
+      {t("more")}
+      <ArrowForward size={16} className="transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+    </Link>
   );
 
   // The wide card: text beside the screens, the button held at the bottom of the text.

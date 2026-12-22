@@ -5,11 +5,11 @@ import { useState } from "react";
 import { Chevron } from "@/components/icons";
 import { Collapse } from "@/components/Collapse";
 import { SwapLabel } from "@/components/SwapLabel";
+import { CardsStatus } from "./CardsStatus";
 import { ShotGallery } from "@/features/projects/components/ShotGallery";
 import { cardShotKind, shotList } from "@/features/projects/lib/shots";
 import { asGroups } from "@/features/projects/lib/groups";
 import { PROJECTS, type Project, type ProjectId } from "@/features/projects/lib/projects";
-import { CardsStatus } from "./CardsStatus";
 import { TiltCard } from "@/components/motion/TiltCard";
 
 // The projects on a desktop: one strip per project in its own colour, the picture switching sides from strip to
@@ -48,19 +48,16 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
         <h3 className="text-5xl font-bold leading-none tracking-[-0.03em]">{project.name}</h3>
         <p className="text-[21px] font-medium leading-[1.4]">{text("tagline")}</p>
         <p className="text-base leading-[1.55]" style={{ color: ink }}>{text("about")}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={detailsId}
-            onClick={onToggle}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cards-ink px-[22px] text-[15px] font-medium text-white transition-[opacity,scale] duration-(--motion-press) ease-out hover:opacity-85 active:scale-[0.97]"
-          >
-            <SwapLabel first={t("more")} second={t("less")} showSecond={open} />
-            <Chevron size={16} className={`ease-out motion-safe:transition-transform motion-safe:duration-(--motion-enter) ${open ? "rotate-180" : ""}`} />
-          </button>
-          <CardsStatus project={project} className="min-h-12 self-center" withSite={false} />
-        </div>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={detailsId}
+          onClick={onToggle}
+          className="mt-auto inline-flex min-h-12 self-start items-center gap-2 rounded-full bg-cards-ink px-[22px] text-[15px] font-medium text-white transition-[opacity,scale] duration-(--motion-press) ease-out hover:opacity-85 active:scale-[0.97]"
+        >
+          <SwapLabel first={t("more")} second={t("less")} showSecond={open} />
+          <Chevron size={16} className={`ease-out motion-safe:transition-transform motion-safe:duration-(--motion-enter) ${open ? "rotate-180" : ""}`} />
+        </button>
       </div>
       <div className={`row-start-1 min-w-0 ${flipped ? "col-start-1" : "col-start-2"}`}>
         <ShotGallery
@@ -76,6 +73,8 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
       </div>
       <Collapse id={detailsId} open={open} className={`row-start-2 ${flipped ? "col-start-2" : "col-start-1"}`}>
         <div className="mt-[18px] flex min-w-0 flex-col gap-3.5 border-t border-cards-ink/10 pt-[18px]">
+          {/* The site's link or the status: a light strip opening in place is the project's page on a desktop. */}
+          <CardsStatus project={project} />
           {asGroups(text.raw("groups")).map((group, index) => (
             <div key={index} className="flex flex-col gap-2">
               {group.title && <span className="text-sm font-semibold" style={{ color: ink }}>{group.title}</span>}

@@ -9,12 +9,9 @@ type Size = "small" | "medium" | "large";
 const LINK: Record<Size, string> = { small: "text-[13px]", medium: "min-h-11 text-[13px]", large: "min-h-11 text-[15px]" };
 const BADGE: Record<Size, string> = { small: "px-2.5 py-1 text-[11px]", medium: "px-3 py-1.5 text-xs", large: "px-4 py-2 text-[15px]" };
 
-// `withSite`: false on the home page cards — the site's link lives on the project's page (decided by Dima on
-// 22.12.2026); a status still shows.
-export function NightStatus({ project, size = "medium", withSite = true }: { project: Project; size?: Size; withSite?: boolean }) {
+export function NightStatus({ project, size = "medium" }: { project: Project; size?: Size }) {
   const t = useTranslations("status");
   if (project.site) {
-    if (!withSite) return null;
     return (
       <a href={project.site.href} className={`inline-flex items-center gap-1.5 whitespace-nowrap py-1 font-label ${LINK[size]} text-lime underline-offset-4 hover:underline`}>
         {project.site.label}
