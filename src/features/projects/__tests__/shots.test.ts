@@ -50,4 +50,11 @@ describe("project screenshots", () => {
       }
     }
   });
+
+  it("has the logo file of every project that says it has one", () => {
+    for (const project of PROJECTS.filter((item) => item.logo)) {
+      const file = join(process.cwd(), "public", "logos", `${project.id}.svg`);
+      expect(existsSync(file), file).toBe(true);
+    }
+  });
 });

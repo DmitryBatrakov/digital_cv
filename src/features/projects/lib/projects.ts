@@ -20,6 +20,8 @@ export type Project = {
   // Which kinds already have real screenshots, at public/shots/<id>/<kind>-<n>.png (taken from the product on demo
   // data); the rest show placeholders.
   pictures: { desktop: boolean; phone: boolean };
+  // The product's logo (its app icon), at public/logos/<id>.svg once it is there; a placeholder until then.
+  logo: boolean;
   stack: readonly string[];
   // The project's own colour in the dark theme (its brand colour, adjusted for a dark ground).
   accent: string;
@@ -39,6 +41,7 @@ export const PROJECTS: readonly Project[] = [
     hasMobile: true,
     shots: { desktop: 0, phone: 3 },
     pictures: { desktop: false, phone: false },
+    logo: false,
     stack: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Realtime", "MapLibre", "Telegram Bot API", "Web Push", "Upstash Redis", "Cloudflare", "AWS Rekognition", "Vercel"],
     accent: "#5C8FE8",
     neutralFrame: false,
@@ -53,6 +56,7 @@ export const PROJECTS: readonly Project[] = [
     hasMobile: false,
     shots: { desktop: 3, phone: 0 },
     pictures: { desktop: false, phone: false },
+    logo: false,
     stack: ["Next.js", "TypeScript", "Claude API", "Vercel AI Gateway", "Supabase", "Satori", "sharp", "Buffer API", "Upstash Redis", "Vercel"],
     accent: "#3CCFC0",
     neutralFrame: false,
@@ -67,6 +71,7 @@ export const PROJECTS: readonly Project[] = [
     hasMobile: true,
     shots: { desktop: 0, phone: 3 },
     pictures: { desktop: false, phone: true },
+    logo: true,
     stack: ["Next.js", "TypeScript", "Tailwind", "TanStack Query", "Supabase", "Upstash Redis", "Resend", "Cloudflare Turnstile", "Vercel"],
     accent: "#3DAE72",
     neutralFrame: false,
@@ -81,6 +86,7 @@ export const PROJECTS: readonly Project[] = [
     hasMobile: true,
     shots: { desktop: 3, phone: 3 },
     pictures: { desktop: false, phone: false },
+    logo: false,
     stack: ["Next.js", "TypeScript", "next-intl", "Firebase", "Cloudflare R2", "Upstash Redis", "Google Maps Platform", "Twilio", "Resend", "Docker", "Vitest", "Playwright"],
     accent: "#F2B53A",
     neutralFrame: true,
@@ -95,6 +101,7 @@ export const PROJECTS: readonly Project[] = [
     hasMobile: true,
     shots: { desktop: 3, phone: 3 },
     pictures: { desktop: false, phone: false },
+    logo: false,
     stack: ["Next.js", "TypeScript", "TanStack Query", "Jotai", "Firebase", "Upstash Redis", "Cloudflare R2", "Cloudflare Turnstile", "Resend", "Vercel"],
     accent: "#F086AA",
     neutralFrame: false,

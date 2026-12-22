@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowForward } from "@/components/icons";
 import { nightFrameOf, withAlpha } from "@/features/projects/lib/colors";
@@ -22,14 +23,18 @@ export function NightProjects() {
         {PROJECTS.map((item) => (
           <article key={item.id} className="flex w-[300px] shrink-0 snap-start flex-col gap-3 rounded-3xl border border-night-line bg-night-card p-3.5 pb-[18px]">
             <div className="flex aspect-[4/3] items-center justify-center rounded-2xl" style={{ background: nightFrameOf(item) }}>
-              <div
-                role="img"
-                aria-label={t("logo", { name: item.name })}
-                className="flex size-28 items-center justify-center rounded-3xl text-center font-label text-[11px]"
-                style={{ background: withAlpha(item.accent, 0.18), color: item.accent }}
-              >
-                <span aria-hidden="true">{item.name}</span>
-              </div>
+              {item.logo ? (
+                <Image src={`/logos/${item.id}.svg`} alt={t("logo", { name: item.name })} width={112} height={112} unoptimized className="size-28" />
+              ) : (
+                <div
+                  role="img"
+                  aria-label={t("logo", { name: item.name })}
+                  className="flex size-28 items-center justify-center rounded-3xl text-center font-label text-[11px]"
+                  style={{ background: withAlpha(item.accent, 0.18), color: item.accent }}
+                >
+                  <span aria-hidden="true">{item.name}</span>
+                </div>
+              )}
             </div>
             <span className="flex items-center gap-2.5">
               <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: item.accent }} />
