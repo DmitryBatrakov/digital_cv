@@ -22,7 +22,7 @@ export function CardsProjects() {
           <article key={item.id} data-reveal="up" className="flex min-h-[206px] flex-col gap-2 rounded-3xl p-[18px]" style={{ background: item.light.tint }}>
             <h3 className="text-[28px] font-bold leading-none tracking-[-0.03em]">{item.name}</h3>
             <p className="text-[15px] leading-[1.4]" style={{ color: item.light.ink }}>{project(`${item.id}.tagline`)}</p>
-            <CardsStatus project={item} />
+            <CardsStatus project={item} withSite={false} />
             <Link
               href={`/projects/${item.id}`}
               className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-end rounded-full bg-cards-ink px-4 text-sm font-medium text-white transition-opacity hover:opacity-85"

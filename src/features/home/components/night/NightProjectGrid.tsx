@@ -49,7 +49,7 @@ function NightProjectCard({ project, wide }: { project: Project; wide: boolean }
         {t("more")}
         <ArrowForward size={16} className="transition-transform duration-(--motion-exit) ease-out group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
       </Link>
-      <NightStatus project={project} />
+      <NightStatus project={project} withSite={false} />
     </div>
   );
 

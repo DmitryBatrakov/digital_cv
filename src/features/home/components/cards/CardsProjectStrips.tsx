@@ -59,7 +59,7 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
             <SwapLabel first={t("more")} second={t("less")} showSecond={open} />
             <Chevron size={16} className={`ease-out motion-safe:transition-transform motion-safe:duration-(--motion-enter) ${open ? "rotate-180" : ""}`} />
           </button>
-          <CardsStatus project={project} className="min-h-12 self-center" />
+          <CardsStatus project={project} className="min-h-12 self-center" withSite={false} />
         </div>
       </div>
       <div className={`row-start-1 min-w-0 ${flipped ? "col-start-1" : "col-start-2"}`}>
