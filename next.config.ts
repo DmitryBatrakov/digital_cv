@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'self'" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Disposition", value: 'inline; filename="Dmitry_Batrakov_CV.pdf"' },
         ],
       },
     ];

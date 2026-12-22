@@ -41,7 +41,7 @@ export function ResumeButton({ available, className, children }: Props) {
               {available && (
                 <a
                   href={CONTACTS.resume}
-                  download
+                  download={CONTACTS.resumeFileName}
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-medium text-[#0b0c0e] transition-[opacity,scale] duration-(--motion-press) ease-out hover:opacity-85 active:scale-[0.97]"
                 >
                   <ArrowDown size={16} />
