@@ -163,12 +163,45 @@ html {
   animation-name: type-in-rtl;
 }
 
+/* A screenshot on its way (src/features/projects/components/ScreenSlot.tsx): the slot keeps its colour and a soft light
+   sweeps across it, under the picture, in the direction of reading; on the light theme the light is a faint shade. */
+.shot-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.07) 50%, transparent 75%);
+  translate: -100% 0;
+  animation: shot-sweep 1.4s var(--ease-in-out) infinite;
+  z-index: 0;
+}
+[data-theme="light"] .shot-loading::after {
+  background: linear-gradient(100deg, transparent 25%, rgb(22 24 29 / 0.05) 50%, transparent 75%);
+}
+[dir="rtl"] .shot-loading::after {
+  translate: 100% 0;
+  animation-name: shot-sweep-rtl;
+}
+@keyframes shot-sweep {
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes shot-sweep-rtl {
+  to {
+    translate: -100% 0;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .shot-loading::after {
+    animation: none;
+    opacity: 0;
+  }
   .page-in,
   .intro-letter,
   .intro-type,

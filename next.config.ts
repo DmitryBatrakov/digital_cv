@@ -29,6 +29,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Screenshots go out as AVIF where the browser takes it (a third lighter than WebP for flat interface pictures),
+  // WebP otherwise.
+  images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { ArrowBack, ArrowForward } from "@/components/icons";
 import { SHEET_CONTROL, SHEET_DIALOG, useSheet } from "@/components/useSheet";
 import { ScreenSlot } from "./ScreenSlot";
+import { useNearShots } from "../hooks/useNearShots";
 
 export type Shot = { kind: "phone" | "desktop"; label: string; src?: string };
 
@@ -122,6 +123,7 @@ function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; 
   const [current, setCurrent] = useState(0);
   const start = useRef<number | null>(null);
   const swiped = useRef(false);
+  const near = useNearShots(current, shots.length);
 
   const go = (index: number) => setCurrent((index + shots.length) % shots.length);
   const arrow = "absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75";
@@ -156,7 +158,7 @@ function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; 
               onClick={() => !swiped.current && onOpen(index)}
               className="w-full shrink-0 cursor-zoom-in"
             >
-              <ScreenSlot kind={shot.kind} label={shot.label} src={shot.src} sizes={SIZES.carousel} className={`w-full select-none ${look.slot}`} style={look.slotStyle} />
+              <ScreenSlot kind={shot.kind} label={shot.label} src={shot.src} sizes={SIZES.carousel} load={near(index)} className={`w-full select-none ${look.slot}`} style={look.slotStyle} />
             </button>
           ))}
         </div>
@@ -203,6 +205,7 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
     onClose();
   };
   const { dialog, stage, close } = useSheet(open, finish);
+  const near = useNearShots(index, shots.length, open);
 
   if (shots.length === 0) return null;
   const step = (by: number) => {
@@ -272,6 +275,7 @@ function Lightbox({ name, shots, open, index, onIndex, onClose }: LightboxProps)
                     label={shot.label}
                     src={shot.src}
                     sizes="90vw"
+                    load={near(at)}
                     className={`select-none rounded-3xl bg-[#1e2127] font-label text-[#9a9da3] ${
                       shot.kind === "phone" ? "h-[min(100cqh,calc(100cqw*844/390))]" : "w-[min(100cqw,calc(100cqh*1440/900))]"
                     }`}
