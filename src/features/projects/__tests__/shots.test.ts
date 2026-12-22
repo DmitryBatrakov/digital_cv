@@ -27,16 +27,14 @@ describe("project screenshots", () => {
   });
 
   it("lists the screens of a kind with their names", () => {
-    expect(shotList(projectById("galley")!, "desktop", (n) => `Galley ${n}`)).toEqual([
-      { kind: "desktop", label: "Galley 1" },
-      { kind: "desktop", label: "Galley 2" },
-      { kind: "desktop", label: "Galley 3" },
-    ]);
+    expect(shotList(projectById("galley")!, "phone", (n) => `Galley ${n}`)).toEqual([]);
+    expect(shotList(projectById("banka")!, "phone", (n) => `Banka ${n}`).map((shot) => shot.label)).toEqual(["Banka 1", "Banka 2", "Banka 3"]);
   });
 
   it("gives a picture's address only to a kind that has real screenshots", () => {
     expect(shotList(projectById("banka")!, "phone", (n) => `${n}`)[0]).toEqual({ kind: "phone", label: "1", src: "/shots/banka/phone-1.png" });
-    expect(shotList(projectById("galley")!, "desktop", (n) => `${n}`)[0]).toEqual({ kind: "desktop", label: "1" });
+    expect(shotList(projectById("pinyup")!, "desktop", (n) => `${n}`)).toEqual([]);
+    expect(shotList(projectById("galley")!, "desktop", (n) => `${n}`)[0]).toEqual({ kind: "desktop", label: "1", src: "/shots/galley/desktop-1.png" });
   });
 
   it("shows a phone the project's own mix of screens, numbered in the order shown", () => {
