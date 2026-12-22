@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
+import { pageMetadata } from "@/lib/site";
 import { CardsProjectPage } from "@/features/project-page/components/CardsProjectPage";
 import { NightProjectPage } from "@/features/project-page/components/NightProjectPage";
 import { PROJECTS, projectById } from "@/features/projects/lib/projects";
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!locale || !project) return {};
   const hero = await getTranslations({ locale, namespace: "hero" });
   const text = await getTranslations({ locale, namespace: `project.${project.id}` });
-  return { title: `${project.name} · ${hero("firstName")} ${hero("lastName")}`, description: text("tagline") };
+  const title = `${project.name} · ${hero("firstName")} ${hero("lastName")}`;
+  const base = pageMetadata(locale, `/projects/${project.id}`, `${hero("firstName")} ${hero("lastName")}`);
+  return { ...base, title, description: text("tagline"), openGraph: { ...base.openGraph, title, description: text("tagline") } };
 }
 
 export default function ProjectPage({ params }: Props) {

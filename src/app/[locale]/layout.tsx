@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { asLocale, directionOf, LOCALES } from "@/i18n/config";
 import { FONT_VARIABLES } from "@/lib/fonts";
+import { pageMetadata } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "../globals.css";
 
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = asLocale((await params).locale);
   if (!locale) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+  const base = pageMetadata(locale, "", t("title"));
+  return { ...base, title: t("title"), description: t("description"), openGraph: { ...base.openGraph, title: t("title"), description: t("description") } };
 }
 
 export default async function RootLayout({ children, params }: Props) {
