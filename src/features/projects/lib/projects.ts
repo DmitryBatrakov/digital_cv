@@ -59,7 +59,7 @@ export const PROJECTS: readonly Project[] = [
     hasMobile: false,
     shots: { desktop: 5, phone: 0 },
     pictures: { desktop: true, phone: false },
-    logo: false,
+    logo: true,
     stack: ["Next.js", "TypeScript", "Claude API", "Vercel AI Gateway", "Supabase", "Satori", "sharp", "Buffer API", "Upstash Redis", "Vercel"],
     accent: "#3CCFC0",
     neutralFrame: false,
