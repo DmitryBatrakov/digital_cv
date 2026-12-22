@@ -41,7 +41,7 @@ export const PROJECTS: readonly Project[] = [
     hasMobile: true,
     shots: { desktop: 0, phone: 4 },
     pictures: { desktop: false, phone: true },
-    logo: false,
+    logo: true,
     stack: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Realtime", "MapLibre", "Telegram Bot API", "Web Push", "Upstash Redis", "Cloudflare", "AWS Rekognition", "Vercel"],
     accent: "#5C8FE8",
     neutralFrame: false,

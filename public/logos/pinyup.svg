@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54">
+  <rect width="54" height="54" rx="9.72" fill="#0d1421"/>
+  <g transform="translate(0 0)">
+    <defs><linearGradient id="brand-face-back" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#9fb4d4"/><stop offset="1" stop-color="#44506a"/></linearGradient><linearGradient id="brand-face-front" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#f2b8a0"/><stop offset="1" stop-color="#9c6b8e"/></linearGradient><filter id="brand-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.9"/></filter></defs><circle cx="17.9" cy="27" r="12.6" fill="#51ec9e" filter="url(#brand-glow)" opacity="0.6"/><circle cx="36.1" cy="27" r="12.6" fill="#45e5f7" filter="url(#brand-glow)" opacity="0.6"/><circle cx="17.9" cy="27" r="12.6" fill="#51ec9e"/><circle cx="17.9" cy="27" r="10.08" fill="#1a2334"/><circle cx="17.9" cy="27" r="9.07" fill="url(#brand-face-back)"/><circle cx="36.1" cy="27" r="12.6" fill="#45e5f7"/><circle cx="36.1" cy="27" r="10.08" fill="#1a2334"/><circle cx="36.1" cy="27" r="9.07" fill="url(#brand-face-front)"/>
+  </g>
+</svg>
