@@ -99,7 +99,7 @@ export const PROJECTS: readonly Project[] = [
     status: "inDevelopment",
     mobileOnly: false,
     hasMobile: true,
-    shots: { desktop: 11, phone: 6 },
+    shots: { desktop: 12, phone: 6 },
     pictures: { desktop: true, phone: true },
     logo: true,
     stack: ["Next.js", "TypeScript", "TanStack Query", "Jotai", "Firebase", "Upstash Redis", "Cloudflare R2", "Cloudflare Turnstile", "Resend", "Vercel"],
