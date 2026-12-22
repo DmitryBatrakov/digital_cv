@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { asLocale, directionOf, LOCALES } from "@/i18n/config";
 import { FONT_VARIABLES } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/site";
+import { ThemeKeeper } from "@/components/ThemeKeeper";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "../globals.css";
 
@@ -36,6 +37,7 @@ export default async function RootLayout({ children, params }: Props) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-dvh antialiased">
+        <ThemeKeeper />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

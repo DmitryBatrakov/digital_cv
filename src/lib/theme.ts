@@ -85,3 +85,16 @@ function applyTheme(theme: Theme): void {
 }
 
 export const THEME_CHANGE = "themechange";
+
+// Puts the theme back on <html>: a change of language renders the root layout anew, and React clears the attributes
+// it did not render itself; THEME_SCRIPT runs only when a page is loaded from the server.
+export function restoreTheme(): void {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(THEME_KEY);
+  } catch {
+    // Private mode without storage: the device setting decides.
+  }
+  const device = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = isTheme(stored) ? stored : device;
+}
