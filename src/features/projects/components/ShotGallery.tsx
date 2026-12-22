@@ -51,6 +51,14 @@ type OpenAt = (index: number) => void;
 // At most three phones fit side by side in the frame; the full-screen view pages through all of them.
 const ROW_MAX = 3;
 
+// How wide each layout draws a screenshot, so the browser fetches a file sharp enough for it and no larger: a phone in
+// the row is at most ~320px; the carousel fills its column (~880px on a project page); the rail's slots are fixed.
+const SIZES = {
+  row: "(min-width: 768px) 320px, 30vw",
+  carousel: "(min-width: 1280px) 900px, (min-width: 768px) 70vw, 100vw",
+  rail: { phone: "220px", desktop: "300px" },
+} as const;
+
 function ShotRow({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpen: OpenAt }) {
   const t = useTranslations("gallery");
   return (
@@ -68,6 +76,7 @@ function ShotRow({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpe
               kind={shot.kind}
               label={shot.label}
               src={shot.src}
+              sizes={SIZES.row}
               className={`h-full duration-(--motion-exit) ease-out group-hover:scale-[1.02] motion-safe:transition-[scale] ${look.slot}`}
               style={look.slotStyle}
             />
@@ -92,7 +101,7 @@ function ShotRail({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOp
           onClick={() => onOpen(index)}
           className={`shrink-0 snap-start cursor-zoom-in ${shot.kind === "phone" ? "w-[220px]" : "w-[300px]"}`}
         >
-          <ScreenSlot kind={shot.kind} label={shot.label} src={shot.src} className={`w-full ${look.slot}`} style={look.slotStyle} />
+          <ScreenSlot kind={shot.kind} label={shot.label} src={shot.src} sizes={SIZES.rail[shot.kind]} className={`w-full ${look.slot}`} style={look.slotStyle} />
         </button>
       ))}
     </div>
@@ -147,7 +156,7 @@ function ShotCarousel({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; 
               onClick={() => !swiped.current && onOpen(index)}
               className="w-full shrink-0 cursor-zoom-in"
             >
-              <ScreenSlot kind={shot.kind} label={shot.label} src={shot.src} className={`w-full select-none ${look.slot}`} style={look.slotStyle} />
+              <ScreenSlot kind={shot.kind} label={shot.label} src={shot.src} sizes={SIZES.carousel} className={`w-full select-none ${look.slot}`} style={look.slotStyle} />
             </button>
           ))}
         </div>
