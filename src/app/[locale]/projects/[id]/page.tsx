@@ -27,7 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const text = await getTranslations({ locale, namespace: `project.${project.id}` });
   const title = `${project.name} · ${hero("firstName")} ${hero("lastName")}`;
   const base = pageMetadata(locale, `/projects/${project.id}`, `${hero("firstName")} ${hero("lastName")}`);
-  return { ...base, title, description: text("tagline"), openGraph: { ...base.openGraph, title, description: text("tagline") } };
+  // A page that sets its own openGraph loses the picture of the layout above it, so it names that picture itself: the
+  // site's card in this language (src/app/[locale]/opengraph-image.tsx).
+  const images = [{ url: `/${locale}/opengraph-image/card`, width: 1200, height: 630, alt: title }];
+  return { ...base, title, description: text("tagline"), openGraph: { ...base.openGraph, title, description: text("tagline"), images } };
 }
 
 export default function ProjectPage({ params }: Props) {
