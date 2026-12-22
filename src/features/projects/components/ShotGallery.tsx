@@ -48,12 +48,15 @@ export function ShotGallery({ name, shots, layout, look }: Props) {
 
 type OpenAt = (index: number) => void;
 
+// At most three phones fit side by side in the frame; the full-screen view pages through all of them.
+const ROW_MAX = 3;
+
 function ShotRow({ shots, look, onOpen }: { shots: Shot[]; look: ShotLook; onOpen: OpenAt }) {
   const t = useTranslations("gallery");
   return (
     <div className={`p-2 ${look.frame}`} style={look.frameStyle}>
       <div className="flex aspect-[1440/900] items-center justify-center gap-3">
-        {shots.map((shot, index) => (
+        {shots.slice(0, ROW_MAX).map((shot, index) => (
           <button
             key={shot.label}
             type="button"
