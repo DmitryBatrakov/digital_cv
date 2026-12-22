@@ -66,8 +66,8 @@ function CardsProjectStrip({ project, flipped, open, onToggle }: StripProps) {
           layout={kind === "phone" ? "row" : "carousel"}
           look={
             kind === "phone"
-              ? { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "rounded-[22px] bg-white", slotStyle: { color: ink } }
-              : { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "bg-white", slotStyle: { color: ink } }
+              ? { frame: "rounded-[20px]", frameStyle: { background: shot }, slot: "rounded-[22px] bg-white ring-1 ring-cards-ink/10", slotStyle: { color: ink } }
+              : { frame: "rounded-[20px]", frameStyle: { background: shot }, clip: "rounded-xl ring-1 ring-cards-ink/10", slot: "bg-white", slotStyle: { color: ink } }
           }
         />
       </div>

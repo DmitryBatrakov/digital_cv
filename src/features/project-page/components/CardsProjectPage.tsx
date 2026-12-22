@@ -56,8 +56,8 @@ export function CardsProjectPage({ project }: { project: Project }) {
                 layout={desktopKind === "phone" ? "row" : "carousel"}
                 look={
                   desktopKind === "phone"
-                    ? { frame: "rounded-[32px]", frameStyle: { background: tint }, slot: "rounded-[22px] bg-white", slotStyle: { color: ink } }
-                    : { frame: "rounded-[40px]", frameStyle: { background: tint }, clip: "rounded-[32px]", slot: "bg-white", slotStyle: { color: ink } }
+                    ? { frame: "rounded-[32px]", frameStyle: { background: tint }, slot: "rounded-[22px] bg-white ring-1 ring-cards-ink/10", slotStyle: { color: ink } }
+                    : { frame: "rounded-[40px]", frameStyle: { background: tint }, clip: "rounded-[32px] ring-1 ring-cards-ink/10", slot: "bg-white", slotStyle: { color: ink } }
                 }
               />
             </div>
@@ -66,7 +66,7 @@ export function CardsProjectPage({ project }: { project: Project }) {
                 name={project.name}
                 shots={shotList(project, phoneKind, label)}
                 layout="rail"
-                look={{ frame: "-mx-4 scroll-px-4 px-4", slot: "rounded-3xl text-[13px]", slotStyle: { background: tint, color: ink } }}
+                look={{ frame: "-mx-4 scroll-px-4 px-4 py-px", slot: "rounded-3xl text-[13px] ring-1 ring-cards-ink/10", slotStyle: { background: tint, color: ink } }}
               />
             </div>
           </section>
