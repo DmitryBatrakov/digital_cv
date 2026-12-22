@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ArrowDown } from "@/components/icons";
@@ -9,11 +10,13 @@ import { CONTACTS } from "@/lib/contacts";
 type Props = { available: boolean; className: string; children: React.ReactNode };
 
 // "Resume (PDF)": opens the resume in a window over the site, sliding up like the screenshot gallery (decided by Dima
-// on 22.12.2026), with "Download" and "Close". The file loads only when the window opens. Until the file is published,
-// the window says the resume is coming.
+// on 22.12.2026), with "Download" and "Close". The window shows the page as a picture fitted to the width and
+// scrolled, on a sheet of its own proportions held from the start, with the gallery's sweep until it arrives: nothing
+// moves as it loads. "Download" gives the PDF. Until the file is published, the window says the resume is coming.
 export function ResumeButton({ available, className, children }: Props) {
   const t = useTranslations("resume");
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   const { dialog, stage, close } = useSheet(open, () => setOpen(false));
 
   return (
@@ -55,13 +58,26 @@ export function ResumeButton({ available, className, children }: Props) {
               </button>
             </div>
           </div>
-          <div className="mx-auto flex min-h-0 w-full max-w-[900px] flex-1 items-center justify-center" onClick={(event) => event.target === event.currentTarget && close()}>
-            {available ? (
-              open && <iframe src={`${CONTACTS.resume}#navpanes=0&view=FitH`} title={t("title")} className="h-full w-full rounded-2xl bg-white" />
-            ) : (
+          {available ? (
+            <div className="-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 md:-mx-8 md:px-8" onClick={(event) => event.target === event.currentTarget && close()}>
+              <div className={`relative mx-auto aspect-[794/1123] w-full max-w-[900px] overflow-hidden rounded-2xl bg-white ${ready ? "" : "shot-loading"}`}>
+                {open && (
+                  <Image
+                    src={CONTACTS.resumePage}
+                    alt={t("page")}
+                    fill
+                    sizes="(min-width: 964px) 900px, 100vw"
+                    onLoad={() => setReady(true)}
+                    className="z-[1] object-cover"
+                  />
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="flex min-h-0 flex-1 items-center justify-center" onClick={(event) => event.target === event.currentTarget && close()}>
               <p className="text-center text-base text-white/70">{t("soon")}</p>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </dialog>
     </>
